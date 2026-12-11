@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>莫內到馬諦斯展覽研究</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f5f4; --surface:#ffffff; --surface2:#e9edeb; --ink:#18211d; --muted:#5c6a63;
+  --line:#d5dcd8; --red:#c0392b; --blue:#2148a0; --ochre:#b97f16; --green:#2e6b57;
+  --badge-bg:#e7f0ea; --warn-bg:#fdf3e3; --warn-ink:#7a5410; --chip-bg:#ffffff;
+  --shadow:0 1px 3px rgba(20,30,25,.08);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#111514; --surface:#1a201d; --surface2:#232a27; --ink:#e8edea; --muted:#a3b0a8;
+    --line:#323c37; --red:#e06a5a; --blue:#7d9be0; --ochre:#d9a94e; --green:#6fb598;
+    --badge-bg:#22362c; --warn-bg:#38300f; --warn-ink:#e8c97a; --chip-bg:#1a201d;
+    --shadow:0 1px 3px rgba(0,0,0,.4);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+  line-height:1.75;font-size:16px;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+h1,h2,h3,.serif{font-family:"Noto Serif TC","Songti TC",serif}
+a{color:var(--blue)}
+button,input{font:inherit}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+
+/* ---------- hero ---------- */
+.hero{padding:44px 0 8px}
+.hero-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:36px;align-items:center}
+.hero .kicker{color:var(--red);font-weight:700;letter-spacing:.14em;font-size:.85rem;margin:0 0 10px}
+.hero h1{font-size:clamp(2rem,5.4vw,3.4rem);line-height:1.25;margin:0 0 14px;font-weight:900}
+.hero .sub{color:var(--muted);margin:0 0 22px;font-size:1.02rem}
+.facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin:0 0 6px;padding:0;list-style:none}
+.facts li{font-size:.95rem}
+.facts b{display:block;font-size:1.35rem;line-height:1.3;font-family:"Noto Serif TC",serif}
+.facts span{color:var(--muted)}
+.art-panel{position:relative;height:300px;border:1px solid var(--line);background:var(--surface);overflow:hidden;box-shadow:var(--shadow)}
+.art-panel i{position:absolute;display:block}
+.ap-sun{width:150px;height:150px;border-radius:50%;background:var(--ochre);opacity:.85;top:-40px;right:34px}
+.ap-pond{width:230px;height:230px;border-radius:50%;background:var(--green);opacity:.5;bottom:-110px;left:-40px}
+.ap-red{width:96px;height:150px;background:var(--red);opacity:.88;bottom:0;right:0}
+.ap-blue{width:150px;height:64px;background:var(--blue);opacity:.85;top:56px;left:0}
+.ap-line{width:6px;height:190px;background:var(--ink);opacity:.75;top:0;left:44%}
+.ap-line2{width:64%;height:6px;background:var(--ink);opacity:.75;bottom:64px;left:0}
+.ap-ring{width:110px;height:110px;border-radius:50%;border:14px solid var(--blue);opacity:.55;bottom:34px;left:34%}
+.note{margin:26px 0 0;background:var(--warn-bg);color:var(--warn-ink);border-radius:10px;padding:14px 18px;font-size:.93rem}
+.note b{font-weight:700}
+
+/* ---------- sections overview ---------- */
+section{margin:52px 0}
+.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:22px}
+.sec-head h2{margin:0;font-size:1.55rem;white-space:nowrap}
+.sec-head p{margin:0;color:var(--muted);font-size:.92rem}
+.zones{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.zone{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px;box-shadow:var(--shadow)}
+.zone .no{font-family:"Noto Serif TC",serif;color:var(--red);font-weight:900;font-size:.95rem;letter-spacing:.1em}
+.zone h3{margin:4px 0 8px;font-size:1.2rem}
+.zone p{margin:0 0 10px;color:var(--muted);font-size:.93rem}
+.zone ul{margin:0;padding-left:1.15em;font-size:.95rem}
+.zone .pending{color:var(--muted);font-size:.88rem;margin-top:10px}
+
+/* ---------- controls ---------- */
+.controls{position:sticky;top:0;z-index:20;background:var(--bg);padding:14px 0 12px;border-bottom:1px solid var(--line)}
+.controls .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.search{flex:1 1 220px;min-height:44px;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink)}
+.chip{min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--chip-bg);color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.count{color:var(--muted);font-size:.92rem;margin:10px 2px 0}
+
+/* ---------- artist list ---------- */
+.artist{display:grid;grid-template-columns:118px 1fr;gap:8px 28px;padding:30px 0;border-bottom:1px solid var(--line)}
+.artist .rail{text-align:right}
+.artist .num{font-family:"Noto Serif TC",serif;font-size:1.5rem;font-weight:900;color:var(--red);line-height:1.2}
+.artist .years{color:var(--muted);font-size:.9rem;white-space:nowrap}
+.artist h3{margin:0;font-size:1.42rem;line-height:1.4}
+.artist h3 .en{display:block;font-size:.98rem;color:var(--muted);font-weight:600;font-family:"Noto Sans TC",sans-serif;margin-top:2px}
+.artist .intro{margin:8px 0 16px;max-width:44em}
+.works{display:grid;gap:12px}
+.work{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;grid-template-columns:236px 1fr;gap:6px 24px;box-shadow:var(--shadow)}
+.work figure{margin:0}
+.work .thumb{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--surface2);cursor:zoom-in;overflow:hidden}
+.work .thumb img{display:block;width:100%;height:auto;max-height:330px;object-fit:contain}
+.work .thumb:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.work .wyear{font-family:"Noto Serif TC",serif;font-weight:900;font-size:1.05rem;color:var(--blue);line-height:1.45;margin-bottom:2px}
+.work h4{margin:0;font-size:1.08rem;line-height:1.5}
+.work h4 .orig{color:var(--muted);font-weight:500;font-size:.95rem}
+.work .meta{color:var(--muted);font-size:.9rem;margin:2px 0 6px}
+.work p{margin:0;font-size:.96rem;max-width:46em}
+.work p.detail{margin-top:10px;color:var(--ink)}
+body.brief .work p.detail{display:none}
+.badge{display:inline-block;font-size:.78rem;font-weight:700;border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:2px;white-space:nowrap}
+.badge.ok{background:var(--badge-bg);color:var(--green)}
+.badge.warn{background:var(--warn-bg);color:var(--warn-ink)}
+.empty{display:none;text-align:center;color:var(--muted);padding:48px 0}
+
+/* ---------- lightbox ---------- */
+#lightbox{border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);padding:18px;max-width:min(92vw,880px);box-shadow:0 18px 60px rgba(0,0,0,.35)}
+#lightbox::backdrop{background:rgba(10,14,12,.72)}
+#lightbox figure{margin:0}
+#lightbox img{display:block;max-width:100%;max-height:76vh;width:auto;height:auto;margin:0 auto;object-fit:contain}
+#lightbox figcaption{text-align:center;color:var(--muted);font-size:.95rem;margin-top:12px}
+#lightbox form{margin:0;text-align:right}
+.lb-close{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-size:1.25rem;line-height:1;cursor:pointer;margin-bottom:8px}
+
+/* ---------- caveats & sources ---------- */
+.caveats{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px 24px;box-shadow:var(--shadow)}
+.caveats ul{margin:0;padding-left:1.2em}
+.caveats li{margin:8px 0}
+.sources{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.sources li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.sources .site{font-weight:700}
+.sources .desc{color:var(--muted);font-size:.92rem;display:block}
+.sources a{word-break:break-all;font-size:.9rem}
+footer{color:var(--muted);font-size:.9rem;padding:10px 0 56px}
+
+@media (max-width:720px){
+  .hero{padding-top:30px}
+  .hero-grid{grid-template-columns:1fr;gap:22px}
+  .art-panel{height:190px}
+  .artist{grid-template-columns:1fr;gap:2px}
+  .artist .rail{text-align:left;display:flex;gap:12px;align-items:baseline}
+  .work{grid-template-columns:1fr;gap:12px;padding:16px}
+  .work figure{max-width:340px}
+  .work .thumb img{max-height:400px}
+}
+@media print{
+  .controls{display:none}
+  body{background:#fff;color:#000}
+  .work,.zone,.caveats,.sources li{box-shadow:none}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <header class="hero">
+    <div class="hero-grid">
+      <div>
+        <p class="kicker">富邦美術館 · 托雷多美術館珍藏展Ⅱ</p>
+        <h1>現代藝術百年：<br>莫內到馬諦斯</h1>
+        <p class="sub">美國俄亥俄州托雷多美術館（Toledo Museum of Art）館藏真跡來台，適逢該館閉館整修而難得展出。本頁依<strong>畫家出生年代</strong>排列 53 位藝術家，每位畫家的展出作品再依<strong>創作年代</strong>由早到晚介紹。</p>
+        <ul class="facts">
+          <li><b>2026/12/12 – 2027/4/13</b><span>展期</span></li>
+          <li><b>53 位 · 57 件</b><span>藝術家與作品</span></li>
+          <li><b>11:00–18:00</b><span>最後入場／售票 17:30</span></li>
+          <li><b>全票 NT$500</b><span>預售 NT$400 至 2026/12/11</span></li>
+        </ul>
+        <p class="sub" style="margin-top:14px">地點：富邦美術館 1 樓水景展廳，台北市信義區松高路 79 號。主辦：富邦美術館、時藝多媒體、托雷多美術館；協辦：台北市政府文化局。</p>
+      </div>
+      <div class="art-panel" aria-hidden="true">
+        <i class="ap-pond"></i><i class="ap-sun"></i><i class="ap-blue"></i>
+        <i class="ap-red"></i><i class="ap-ring"></i><i class="ap-line"></i><i class="ap-line2"></i>
+      </div>
+    </div>
+    <p class="note"><b>先說清楚資料狀態：</b>富邦美術館官網只公布 10 位代表藝術家，未公布完整清單。以下 53 位／57 件是依同一巡迴展在澳洲南澳美術館（2026）出版的官方標籤手冊、逐件篩選托雷多藏品重建而成，與官方數字完全吻合。多數作品的中文展名尚未見台灣官方或媒體公布，本頁只列英文原題並標示「中文展名未核實」，不自行翻譯；開展後請以現場展名牌為準。每件作品附一張圖像，點按可放大檢視；圖像取自托雷多美術館與公開藝術資料庫，少數為展場實拍（含畫框），色彩與現場真跡可能略有差異。每件作品另附詳細介紹，說明畫面內容、技法與看點，主要綜合南澳美術館標籤手冊的官方解說撰寫；手冊未附解說的少數作品，則依畫面本身與藝術史脈絡介紹。研究日期：2026 年 12 月 11 日（開幕前一日）。</p>
+  </header>
+
+  <section aria-labelledby="zones-h">
+    <div class="sec-head"><h2 id="zones-h">五大展區</h2><p>僅列台灣媒體明確點名的作品，其餘歸屬待開展後確認</p></div>
+    <div class="zones">
+      <article class="zone">
+        <div class="no">展區 01</div><h3>描繪現代生活</h3>
+        <p>印象派為主軸：19 世紀藝術家挑戰學院派傳統，隨顏料管問世走出畫室戶外寫生，以自由鬆散的筆觸捕捉光影與當代生活。</p>
+        <ul>
+          <li>馬內《安托南・普魯斯特》（1880）</li>
+          <li>莫莉索《在莫爾庫爾的花園中》（1884）</li>
+          <li>蔡斯《戶外早餐》（約 1888）、《希恩科克海灘附近》（約 1895）</li>
+          <li>雷諾瓦《瓦爾熱蒙之路》（1879）、《綠色花盆》（1882）</li>
+        </ul>
+        <p class="pending">本區其餘作品未見台灣媒體點名。</p>
+      </article>
+      <article class="zone">
+        <div class="no">展區 02</div><h3>世界新視角</h3>
+        <p>後印象派：以新的眼光重新觀看世界。</p>
+        <ul>
+          <li>莫內《睡蓮》（約 1922）</li>
+          <li>梵谷《奧維的麥田與收割者》（1890）</li>
+          <li>塞尚、高更作品亦屬此區（媒體提及兩位藝術家，未逐一點名作品；依清單推斷為塞尚 1888 年、高更 1891 年之作，待確認）</li>
+        </ul>
+      </article>
+      <article class="zone">
+        <div class="no">展區 03</div><h3>人物新形象</h3>
+        <p>從立體派、野獸派到多元表現形式，藝術家不再受限於寫實描繪，以各自視角探索人物形象的可能性。</p>
+        <ul>
+          <li>畢卡索《戴黑帽的女子》（1909）</li>
+          <li>馬諦斯《休憩中的舞者》（1940）</li>
+        </ul>
+        <p class="pending">本區其餘作品未見台灣媒體點名。</p>
+      </article>
+      <article class="zone">
+        <div class="no">展區 04</div><h3>日常重構</h3>
+        <p>聚焦生活中熟悉的元素（如靜物畫），觸及潛意識與內在心理世界，從具象到遊移抽象。</p>
+        <ul>
+          <li>畢沙羅《靜物》（1867）</li>
+          <li>布拉克《靜物與魚》（1941）</li>
+        </ul>
+        <p class="pending">莫蘭迪、杜布爾的靜物極可能屬此區，但台灣來源未明示，待確認。</p>
+      </article>
+      <article class="zone">
+        <div class="no">展區 05</div><h3>抽象匯流</h3>
+        <p>分兩部分：歐洲藝術家因納粹／法西斯流亡美國（尤以紐約為中心），以及 1950–1970 年代作品；抽象成為一種繪畫行為與色彩本身。</p>
+        <ul>
+          <li>蒙德里安《紅、藍、黃、黑與灰的構圖》（1922）</li>
+        </ul>
+        <p class="pending">本區其餘作品未見台灣媒體逐一點名。</p>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="artists-h">
+    <div class="sec-head"><h2 id="artists-h">畫家與作品</h2><p>依畫家出生年排列；作品依創作年排列，附圖像（點按放大）與詳細介紹，可切換為簡介快速掃讀</p></div>
+    <div class="controls">
+      <div class="row" role="group" aria-label="篩選畫家">
+        <input class="search" id="q" type="search" placeholder="搜尋畫家、作品或流派…" aria-label="搜尋畫家、作品或流派">
+        <button class="chip cohort" data-cohort="all" aria-pressed="true">全部年代</button>
+        <button class="chip cohort" data-cohort="a" aria-pressed="false">1814–1849 出生</button>
+        <button class="chip cohort" data-cohort="b" aria-pressed="false">1850–1889 出生</button>
+        <button class="chip cohort" data-cohort="c" aria-pressed="false">1890–1928 出生</button>
+        <button class="chip" id="verifiedOnly" aria-pressed="false">只看中文展名已公布</button>
+        <button class="chip" id="detailToggle" aria-pressed="true">詳細介紹</button>
+      </div>
+      <p class="count" id="count" aria-live="polite"></p>
+    </div>
+    <div id="list"></div>
+    <p class="empty" id="empty">沒有符合條件的畫家，換個關鍵字試試。</p>
+  </section>
+
+  <section aria-labelledby="caveats-h">
+    <div class="sec-head"><h2 id="caveats-h">須注意之處</h2><p>無法核實與易混淆之處，照實列出</p></div>
+    <div class="caveats">
+      <ul>
+        <li><b>中文展名：</b>僅部分作品經台灣官方／媒體公布（頁面標「中文展名已公布」）；莫蘭迪《瓶子與靜物》僅見 Bella 圖說，屬媒體譯名、待官方確認；其餘作品中文展名未見公布，只列英文原題。</li>
+        <li><b>完整清單來源：</b>富邦官網僅列 10 位代表藝術家；53 位／57 件清單以同一巡迴展南澳美術館官方標籤手冊重建（僅採計註記托雷多美術館藏品者，排除該館自家補充作品）。台北站理論上與巡迴清單相同，但不排除極少數借展異動，開展後應以現場核對。</li>
+        <li><b>展區歸屬：</b>台灣媒體僅點名約 15 件作品的展區，其餘未明示，本頁不憑推測歸類。南澳站標籤手冊另有自身主題分組（風景／人物與面孔／靜物／抽象），與台北五展區並不相同，不可直接對應。</li>
+        <li><b>年代兩說：</b>德加《維多利亞・杜布爾》標籤手冊作約 1868–69 年，托雷多館藏線上資料作約 1866 年；亨利《大教堂林地，蒙希根島》手冊作 1911 年，部分社群貼文誤作 1915 年，以手冊為準。標「約」者年代本身即為約數。</li>
+        <li><b>不在本展、勿誤列：</b>布勒東《拾穗者之歌》（1884，芝加哥藝術中心藏）；梵谷《奧維的房屋》（1890）與《收穫的麥田》（1888），梵谷本展僅 1 件；亨利・法丹-拉圖不是本展藝術家，僅因其妻杜布爾見於標籤文字；法蘭肯瑟勒《蝴蝶夫人》（2000 木刻）為南澳美術館藏品，不在台北展。</li>
+        <li>UDN 500times 報導僅以搜尋索引摘要取得，展區細節以摘要文字為準；中央社開幕報導（2026-12-10）已交叉確認五展區名稱與亮點作品。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="sources-h">
+    <div class="sec-head"><h2 id="sources-h">來源</h2><p>展覽資訊、清單重建與交叉核對依據</p></div>
+    <ul class="sources">
+      <li><span class="site">富邦美術館官方展覽頁</span><span class="desc">展期、地點、57 件／53 位、開放時間、票價（2026-12-11 查閱）</span><a href="https://www.fubonartmuseum.org/ExhibitionDetail?PKNO=X008CJZR">https://www.fubonartmuseum.org/ExhibitionDetail?PKNO=X008CJZR</a></li>
+      <li><span class="site">中央社開幕報導（2026-12-10）</span><span class="desc">五件亮點作品、五大展區、展覽資訊</span><a href="https://www.cna.com.tw/business/chinese/452561">https://www.cna.com.tw/business/chinese/452561</a></li>
+      <li><span class="site">UDN 500times（陳宜慧，2026-12-09）</span><span class="desc">五大展區逐區亮點作品對照、策展人 Erin（僅搜尋索引摘要）</span><a href="https://500times.udn.com/wtimes/amp/story/12672/9930303">https://500times.udn.com/wtimes/amp/story/12672/9930303</a></li>
+      <li><span class="site">Bella 報導</span><span class="desc">莫蘭迪《瓶子與靜物》、雷諾瓦《綠色花盆》圖說與票價</span><a href="https://www.bella.tw/articles/movies&amp;culture/61603/monet-to-matisse-toledo-museum-exhibition-taipei-2026">https://www.bella.tw/articles/movies&amp;culture/61603/monet-to-matisse-toledo-museum-exhibition-taipei-2026</a></li>
+      <li><span class="site">南澳美術館官方標籤手冊（Monet to Matisse: Defying Tradition）</span><span class="desc">全部 57 件作品英文原題、年代、媒材、藝術家生卒年之核心依據；每件作品詳細介紹亦主要綜合此手冊的官方解說撰寫</span><a href="https://agsa-prod.s3.amazonaws.com/media/dd/files/A4_label_Booklet_MtM.f7561c3.pdf">https://agsa-prod.s3.amazonaws.com/media/dd/files/A4_label_Booklet_MtM.f7561c3.pdf</a></li>
+      <li><span class="site">奧克蘭美術館展覽頁</span><span class="desc">同一巡迴展 57 件／53 位藝術家之確認</span><a href="https://www.aucklandartgallery.com/visit/exhibitions/a-century-of-modern-art">https://www.aucklandartgallery.com/visit/exhibitions/a-century-of-modern-art</a></li>
+      <li><span class="site">NZ Arts Review 奧克蘭站評論（2025-06-15）</span><span class="desc">雷諾瓦、惠斯勒、布拉克、法蘭肯瑟勒、貝克曼等作品交叉確認</span><a href="https://nzartsreview.org/2025/06/15/rarely-seen-american-and-european-art-at-the-auckland-art-gallery/">https://nzartsreview.org/2025/06/15/rarely-seen-american-and-european-art-at-the-auckland-art-gallery/</a></li>
+    </ul>
+  </section>
+
+  <footer>本頁為展前研究整理（2026 年 12 月 11 日），藝術家簡介與作品詳細介紹綜合標籤手冊文字與藝術史通識撰寫；作品圖像取自托雷多美術館館藏資料與公開藝術資料庫，僅供展覽導覽參考。正式中文展名、展區歸屬與借展異動，以富邦美術館開展後公布為準。</footer>
+</main>
+
+<dialog id="lightbox" aria-label="作品圖像放大檢視">
+  <form method="dialog"><button class="lb-close" aria-label="關閉放大圖像">×</button></form>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+</dialog>
+
+<script>
+// v: 1 = 中文展名已公布, 2 = 媒體譯名待確認, 0 = 中文展名未核實（只列英文原題）
+var ARTISTS = [
+{n:"讓-弗朗索瓦・米勒",en:"Jean-François Millet",b:1814,d:1875,intro:"法國畫家，巴比松派代表、寫實主義先驅。以農民勞動為題，將平凡勞動者提升為繪畫主角，影響後世現代主義。",works:[
+ {t:"The Quarriers",y:"1846–47",m:"布面油畫",v:0,p:"描繪採石場工人勞動的早期代表作，展現米勒對勞動者的持續關注。"}]},
+{n:"朱爾・布勒東",en:"Jules Breton",b:1827,d:1906,intro:"法國寫實主義畫家，以田園與農民生活著稱；《拾穗者之歌》（Song of the Lark，1884）為其名作。",works:[
+ {t:"The Shepherd's Star",y:"1887",m:"布面油畫",v:0,p:"以牧羊人與星空暮色為題的田園風景。注意：本展展出的是此作，並非《拾穗者之歌》（1884，芝加哥藝術中心藏）；部分社群貼文誤植。"}]},
+{n:"卡米耶・畢沙羅",en:"Camille Pissarro",b:1830,d:1903,intro:"法國印象派核心人物，生於丹屬聖托馬斯；唯一參加全部八屆印象派展覽（1874–1886）的畫家，晚期受新印象派影響。本展有 2 件。",works:[
+ {t:"靜物",o:"Still Life",y:"1867",m:"布面油畫",v:1,p:"畢沙羅 22 幅靜物畫中的第一件；依其名言「不必費心尋找新事物，真正的新意不在於題材本身，而在於你如何表現它」，展現傳統靜物畫的革新可能。"},
+ {t:"Peasants Resting",y:"1881",m:"布面油畫，作於法國邦圖瓦茲（Pontoise）",v:0,p:"兩名農婦與一名孩童在林蔭小徑旁休憩，第四名人物自遠處走來；結合寫實主義對勞動者的關懷與印象派的光色和諧。"}]},
+{n:"愛德華・馬內",en:"Édouard Manet",b:1832,d:1883,intro:"法國畫家，寫實主義到印象派之間的關鍵人物；《草地上的午餐》（1863）、《奧林匹亞》（1865）挑戰學院傳統，被視為現代繪畫之父之一。",works:[
+ {t:"安托南・普魯斯特",o:"Antonin Proust",y:"1880",m:"布面油畫",v:1,p:"摯友、政治家兼記者安托南・普魯斯特（1881–1882 年任法國美術部長）的三刻身肖像；豪邁自由的筆觸在當時相當前衛，畫面經多次修改（帽子等處），在隨意與莊重之間取得平衡。"}]},
+{n:"詹姆斯・麥克尼爾・惠斯勒",en:"James Abbott McNeill Whistler",b:1834,d:1903,intro:"美國出生、活躍於倫敦與巴黎的畫家；唯美主義與色調主義（Tonalism）代表，主張「為藝術而藝術」，喜以音樂術語為畫命名，影響抽象繪畫先聲。",works:[
+ {t:"Crepuscule in Opal, Trouville",y:"1865",m:"布面油畫，作於法國特魯維爾",v:0,p:"特魯維爾海岸暮色：crepuscule 為法文「暮色」，惠斯勒以蛋白石形容畫面色彩——柔和灰調中透出藍、粉、紫、橙微光，僅以海岸線、地平線與雲形構成極簡畫面；受日本浮世繪不對稱構圖與平面性啟發。"}]},
+{n:"埃德加・德加",en:"Edgar Degas",b:1834,d:1917,intro:"法國印象派重要成員，以舞者、浴女與肖像著稱，構圖受日本版畫影響。",works:[
+ {t:"Victoria Dubourg",y:"約 1868–69",m:"布面油畫",v:0,p:"描繪同為畫家的摯友維多利亞・杜布爾（1840–1926）；她前傾而坐、直視觀者，畫中梳妝台上的花瓶花束暗指其靜物畫家身分。杜布爾後嫁法國畫家亨利・法丹-拉圖。年代註記：標籤手冊作約 1868–69 年，托雷多館藏線上資料作約 1866 年，兩說並存。"}]},
+{n:"保羅・塞尚",en:"Paul Cézanne",b:1839,d:1906,intro:"法國後印象派巨匠，「現代藝術之父」；以圓柱、球體、圓錐等幾何形簡化自然，開啟立體派。",works:[
+ {t:"Avenue at Chantilly",y:"1888",m:"布面油畫，作於法國尚蒂伊",v:0,p:"林蔭道盡頭一座藍頂小屋；樹木、籬笆與窗框的平行重複，在深度透視與平面性之間造成張力，體現塞尚對結構的追求。"}]},
+{n:"克勞德・莫內",en:"Claude Monet",b:1840,d:1926,intro:"法國印象派領袖與命名者，終生追逐光影與水面倒影；晚年《睡蓮》系列為現代抽象的先聲。",works:[
+ {t:"睡蓮",o:"Water Lilies",y:"約 1922",m:"布面油畫",v:1,p:"本展最大亮點之一：高、寬皆逾兩公尺的巨幅作品，與巴黎橘園美術館環景《睡蓮》計畫密切相關，據托雷多美術館研究，可能是橘園組畫《晨曦》（Morning）其中一幅畫板的習作。畫面沒有明確地平線，水面、天空與植物倒影彼此交融，層層交疊的筆觸與色彩讓觀者彷彿置身吉維尼花園池塘；真正的主角是水面上的倒影。"}]},
+{n:"維多利亞・杜布爾",en:"Victoria Dubourg",b:1840,d:1926,intro:"法國女性畫家，擅長花卉與靜物；因德加為其作像、以及丈夫法丹-拉圖而聞名。當時巴黎美術學院至 1897 年才招收女性，她以私人學習與臨摹羅浮宮大師自學成材。",works:[
+ {t:"Still Life with Flowers and Peaches",y:"1874",m:"布面油畫",v:0,p:"花卉與桃子靜物，展現其細膩的靜物功力。"}]},
+{n:"貝爾特・莫莉索",en:"Berthe Morisot",b:1841,d:1895,intro:"法國印象派創始成員，1874 年首屆印象派展覽中唯一的女性藝術家，擅以女性視角描繪日常生活，為現代繪畫帶來不同的觀看方式。",works:[
+ {t:"在莫爾庫爾的花園中",o:"In the Garden at Maurecourt",y:"1884",m:"布面油畫",v:1,p:"莫爾庫爾花園中的人物，輕盈筆觸與明亮光色，展現印象派戶外寫生的親密日常面向。"}]},
+{n:"皮耶-奧古斯特・雷諾瓦",en:"Pierre-Auguste Renoir",b:1841,d:1919,intro:"法國印象派代表，以愉悅、光燦的人物與風景著稱；晚期轉向古典造型。本展有 2 件。",works:[
+ {t:"瓦爾熱蒙之路",o:"Road at Wargemont",y:"1879",m:"布面油畫",v:1,p:"雷諾瓦自印象派出發、逐漸意識其表現侷限而嘗試新語言的過渡之作，預示後印象派的發展。"},
+ {t:"綠色花盆",o:"The Green Jardinière",y:"1882",m:"布面油畫",v:1,p:"以綠色花盆（jardinière）為題的室內人物畫，模特兒為其妻艾琳・夏里戈（Aline Charigot）。"}]},
+{n:"保羅・高更",en:"Paul Gauguin",b:1848,d:1903,intro:"法國後印象派代表，綜合主義與象徵主義先驅；1891 年遠赴大溪地追求原始純真，影響野獸派與現代主義（其與太平洋島民的互動具剝削性，標籤手冊亦明言）。",works:[
+ {t:"Street in Tahiti",y:"1891",m:"布面油畫，作於法屬玻里尼西亞大溪地",v:0,p:"抵達大溪地後最早的作品之一，以大膽曲線與電光般的綠、紫、粉、藍、黃簡化街景；前景沉思的憂鬱人影在其多件作品中反覆出現。"}]},
+{n:"古斯塔夫・卡耶博特",en:"Gustave Caillebotte",b:1848,d:1894,intro:"法國印象派畫家與重要贊助者，以巴黎街景與水上活動著稱。",works:[
+ {t:"Regatta at Trouville",y:"1884",m:"布面油畫",v:0,p:"諾曼第特魯維爾海濱帆船競賽場面。"}]},
+{n:"威廉・梅里特・蔡斯",en:"William Merritt Chase",b:1849,d:1916,intro:"美國印象派代表，將法國印象派引介至美國的重要人物，長島希恩科克（Shinnecock）夏令畫校創辦人，見證印象派從巴黎向美國傳播的過程。本展有 2 件。",works:[
+ {t:"戶外早餐",o:"The Open Air Breakfast",y:"約 1888",m:"布面油畫",v:1,p:"戶外早餐的休閒場景。"},
+ {t:"希恩科克海灘附近",o:"Near the Beach, Shinnecock",y:"約 1895",m:"布面油畫",v:1,p:"希恩科克海灘附近的夏日光景。"}]},
+{n:"喬治・希契柯克",en:"George Hitchcock",b:1850,d:1913,intro:"美國畫家，旅居荷蘭，以花田風景著稱。",works:[
+ {t:"Flower Field near Leiden",y:"約 1895–1905",m:"布面油畫",v:0,p:"荷蘭萊登附近的花田風景。"}]},
+{n:"文森・梵谷",en:"Vincent van Gogh",b:1853,d:1890,intro:"荷蘭後印象派巨匠，表現主義先驅，以強烈色彩與旋動筆觸聞名，生前寂寂、死後影響深遠。",works:[
+ {t:"奧維的麥田與收割者",o:"Wheat Fields with Reaper, Auvers",y:"1890",m:"布面油畫",v:1,p:"本展焦點：梵谷生命最後兩個月在巴黎近郊奧維所作。金黃麥田、正在工作的收割者，以及遠方村落與山丘，看似平靜的田園風景，承載藝術家對自然、勞動與生命循環的深刻思考；收割者意象源自其 1889 年致弟弟西奧信中對生死的思索。畫面焦點不再只是麥田與收割者，而是色彩與肌理本身。梵谷本展僅此 1 件。"}]},
+{n:"路德・愛默生・范戈德",en:"Luther Emerson Van Gorder",b:1857,d:1931,intro:"美國印象派畫家，旅居巴黎。",works:[
+ {t:"Flower Market, Paris",y:"約 1895–1905",m:"布面油畫",v:0,p:"巴黎花市景象。"}]},
+{n:"莫里斯・巴西爾・普倫德加斯特",en:"Maurice Brazil Prendergast",b:1858,d:1924,intro:"美國後印象派畫家，「八人畫派」成員之一，以描繪休閒場景著稱。",works:[
+ {t:"The Flying Horses",y:"約 1902–06",m:"布面油畫",v:0,p:"旋轉木馬（飛馬）遊樂場景。"}]},
+{n:"保羅・席涅克",en:"Paul Signac",b:1863,d:1935,intro:"法國新印象派（點描派）代表，與秀拉共同創立點描技法。",works:[
+ {t:"Entrance to the Grand Canal, Venice",y:"1905",m:"布面油畫",v:0,p:"威尼斯大運河入口。"}]},
+{n:"羅伯特・亨利",en:"Robert Henri",b:1865,d:1929,intro:"美國「八人畫派」領袖、城市寫實主義代表，主張藝術應描繪真實生活。",works:[
+ {t:"Cathedral Woods, Monhegan Island",y:"1911",m:"布面油畫",v:0,p:"緬因州蒙希根島的大教堂林地。年代註記：標籤手冊作 1911 年，部分社群貼文誤作 1915 年，以手冊為準。"}]},
+{n:"皮耶・伯納爾",en:"Pierre Bonnard",b:1867,d:1947,intro:"法國納比派（Les Nabis）代表，以親密室內景與鮮明色彩著稱。",works:[
+ {t:"The Abduction of Europa",y:"1919",m:"布面油畫",v:0,p:"希臘神話「歐羅巴被劫」。"}]},
+{n:"愛德華・惠亞爾",en:"Édouard Vuillard",b:1868,d:1940,intro:"法國納比派代表，以室內裝飾性構圖與圖案著稱。",works:[
+ {t:"La Salle Clarac (The Clarac Gallery)",y:"1922",m:"蛋彩加油彩（distemper with oil）",v:0,p:"羅浮宮克拉克展廳（希臘古物展廳）室內景。"}]},
+{n:"亨利・馬諦斯",en:"Henri Matisse",b:1869,d:1954,intro:"法國野獸派領袖，20 世紀最具影響力的色彩大師，晚年轉向剪紙創作。",works:[
+ {t:"休憩中的舞者",o:"Dancer Resting",y:"1940",m:"布面油畫",v:1,p:"模特兒為莉迪亞・德萊克托爾斯卡婭（Lydia Delectorskaya）；以鮮明色彩、裝飾圖案與人物姿態展現其獨特藝術語言，畫面右上角巧妙藏著另一幅人物畫，彷彿走進藝術家工作室的「畫中有畫」；完成於晚年剪紙轉向之前。"}]},
+{n:"李昂內爾・費寧格",en:"Lyonel Feininger",b:1871,d:1956,intro:"美國出生、德國發展的表現主義與包浩斯代表；1936 年因納粹崛起被迫逃回美國。",works:[
+ {t:"Baltic, A Recollection",y:"1947",m:"布面油畫",v:0,p:"回憶波羅的海：立體派式的空間組織與稜鏡般的平面，浸潤著神秘與驚奇的氣息。"}]},
+{n:"皮特・蒙德里安",en:"Piet Mondrian",b:1872,d:1944,intro:"荷蘭風格派（De Stijl）創始人、新造型主義（Neoplasticism）代表，以三原色與黑白灰幾何抽象追求普遍和諧。",works:[
+ {t:"紅、藍、黃、黑與灰的構圖",o:"Composition with Red, Blue, Yellow, Black, and Grey",y:"1922",m:"布面油畫",v:1,p:"僅運用直線、直角、三原色與黑、白、灰三種非彩色，以簡潔幾何線條與色塊構築平衡純粹的視覺秩序；黑線未觸及畫布邊緣，使形體在前突與後退之間懸浮。策展人指出，此作與莫內《睡蓮》誕生於同一年，卻以截然不同的藝術語言呈現現代藝術多元的發展方向。"}]},
+{n:"弗雷德里克・弗雷里・弗斯曼",en:"Frederick Frary Fursman",b:1874,d:1943,intro:"美國印象派／美國野獸派畫家，曾赴巴黎求學（朱利安學院、格蘭德・肖米耶學院），任教於芝加哥藝術學院；為第一代印象派之後的世代代表。",works:[
+ {t:"In the Garden",y:"1909",m:"布面油畫，作於美國芝加哥",v:0,p:"花園中戶外茶敘的女子，以純色與鬆動筆觸呈現印象派理想；此作曾於 1909 年芝加哥藝術中心個展展出。"}]},
+{n:"艾弗雷特・朗利・華納",en:"Everett Longley Warner",b:1877,d:1963,intro:"美國印象派畫家。",works:[
+ {t:"Along the River Front, New York",y:"1912",m:"布面油畫",v:0,p:"紐約河岸景象。"}]},
+{n:"保羅・克利",en:"Paul Klee",b:1879,d:1940,intro:"瑞士裔德國畫家，包浩斯教師，以詩意、音樂性的抽象與符號語言著稱。",works:[
+ {t:"Villas for Marionettes",y:"1922",m:"木板油彩",v:0,p:"傀儡別墅：充滿童趣與幻想的構成。"}]},
+{n:"漢斯・霍夫曼",en:"Hans Hofmann",b:1880,d:1966,intro:"德國出生、美國抽象表現主義先驅與重要教師，提出「推拉」（push-pull）空間理論。",works:[
+ {t:"Night Spell",y:"1965",m:"布面油畫",v:0,p:"四個大型色塊主導畫面：兩塊熾紅與冷紫、綠色矩形彼此平衡，厚塗與薄染交錯，喚起都市夜晚霓虹與車燈在黑暗中閃爍的感受。"}]},
+{n:"費爾南・雷捷",en:"Fernand Léger",b:1881,d:1955,intro:"法國立體派畫家，以「管狀主義」（Tubism）描繪現代都市與機械美學。",works:[
+ {t:"Esquisse pour 'La Ville' (Sketch for 'The City')",y:"1919",m:"布面油畫",v:0,p:"《城市》習作。"}]},
+{n:"巴勃羅・畢卡索",en:"Pablo Picasso",b:1881,d:1973,intro:"西班牙畫家，立體派共同創始人，20 世紀最具影響力的藝術家。",works:[
+ {t:"戴黑帽的女子",o:"Woman in a Black Hat",y:"1909",m:"布面油畫",v:1,p:"分析立體派代表作：畫中主角為畢卡索早年伴侶、藝術家兼模特兒費爾南德・奧利維耶（1904 年相識）；透過多重視角與幾何形體的交錯，將人物面部拆解、重組，打破傳統肖像描繪方式，一段私人情感成為現代藝術革命的見證。"}]},
+{n:"喬治・布拉克",en:"Georges Braque",b:1882,d:1963,intro:"法國立體派共同創始人，與畢卡索共同開創立體主義；晚期回歸靜物。",works:[
+ {t:"靜物與魚",o:"Still Life with Fish",y:"1941",m:"布面油畫",v:1,p:"與畢沙羅《靜物》並置，呈現傳統靜物畫的兩種面貌：從具象到遊移抽象，讓近在咫尺的事物顯露出意想不到的可能性。"}]},
+{n:"查爾斯・希勒",en:"Charles Sheeler",b:1883,d:1965,intro:"美國精確主義（Precisionism）代表，以工業景觀與清晰幾何著稱。",works:[
+ {t:"Variations in Red",y:"1949",m:"布面油畫",v:0,p:"紅色變奏。"}]},
+{n:"馬克斯・貝克曼",en:"Max Beckmann",b:1884,d:1950,intro:"德國表現主義代表，以寓言性人物畫與三聯畫著稱；納粹時期被列為「墮落藝術」。",works:[
+ {t:"The Trapeze",y:"1923",m:"布面油畫",v:0,p:"空中飛人：馬戲團主題。"}]},
+{n:"阿梅代奧・莫迪利亞尼",en:"Amedeo Modigliani",b:1884,d:1920,intro:"義大利裔巴黎畫派畫家，以修長優雅的人物肖像著稱，英年早逝。",works:[
+ {t:"Paul Guillaume",y:"1915",m:"木板油彩",v:0,p:"藝術商保羅・紀堯姆肖像。"}]},
+{n:"羅伯特・德洛涅",en:"Robert Delaunay",b:1885,d:1941,intro:"法國奧費主義（Orphism／同時主義）代表，以色彩對比與圓形動態著稱。",works:[
+ {t:"The City of Paris",y:"約 1911",m:"布面油畫",v:0,p:"巴黎城：取材龐貝壁畫的三美神與艾菲爾鐵塔並置。"}]},
+{n:"約瑟夫・亞伯斯",en:"Josef Albers",b:1888,d:1976,intro:"德國裔美國畫家，包浩斯教師，以《向正方形致敬》系列研究色彩互動。",works:[
+ {t:"Homage to the Square: White Setting",y:"1959",m:"木板油彩（Masonite），作於美國康乃狄克州紐哈芬",v:0,p:"數百幅《向正方形致敬》系列之一：三至四重正方形以實色並置，每一色調的特性唯有在與他色對照時方能顯現；亞伯斯堅持在受控條件下、以未調和的管裝油彩直接作畫。"}]},
+{n:"喬治・德・基里訶",en:"Giorgio de Chirico",b:1888,d:1978,intro:"義大利形而上繪畫（Metaphysical Painting）創始人，超現實主義先驅，以寂靜廣場與夢境意象著稱。",works:[
+ {t:"Self Portrait",y:"約 1922",m:"布面油畫",v:0,p:"自畫像。"}]},
+{n:"斯坦頓・麥克唐納-萊特",en:"Stanton Macdonald-Wright",b:1890,d:1973,intro:"美國同步主義（Synchromism）共同創始人，主張以色彩音階作畫。",works:[
+ {t:"Synchromy, Blue-Green",y:"1916",m:"布面油畫",v:0,p:"同步主義：藍綠。"}]},
+{n:"喬治・莫蘭迪",en:"Giorgio Morandi",b:1890,d:1964,intro:"義大利畫家，終生描繪瓶罐靜物，以靜謐、冥想般的色調著稱。",works:[
+ {t:"瓶子與靜物",o:"Still Life with a Bottle",y:"約 1951",m:"布面油畫，作於義大利波隆那",v:2,p:"Bella 圖說作《瓶子與靜物》，與英文原題直譯《有瓶子的靜物》略有出入，正式展名以富邦開展後公布為準。"}]},
+{n:"班・尼科爾森",en:"Ben Nicholson",b:1894,d:1982,intro:"英國抽象畫家，構成主義與聖艾夫斯畫派代表。",works:[
+ {t:"Ides of March",y:"1952",m:"布面油畫，作於英國聖艾夫斯",v:0,p:"標題與日期指凱撒遇刺之日（公元前 44 年 3 月 15 日）；動態的推擠與弧線、有限的肉色調，暗示碎裂中的後立體派人體，體現抽象與具象之間的張力。"}]},
+{n:"拉斯洛・莫霍利-納吉",en:"László Moholy-Nagy",b:1895,d:1946,intro:"匈牙利裔包浩斯教師，構成主義代表，融合藝術、科技與設計；納粹掌權後流亡美國，任芝加哥新包浩斯主任。",works:[
+ {t:"Am2",y:"1925",m:"布面油畫，作於德國柏林",v:0,p:"運用色彩、抽象與透明性，描繪一系列幾何形的複雜關係；反映包浩斯追求的新世界理想。"}]},
+{n:"伊夫・唐吉",en:"Yves Tanguy",b:1900,d:1955,intro:"法國超現實主義畫家，以荒誕的生物形態與無垠風景著稱。本展有 2 件。",works:[
+ {t:"Passage of a Smile",y:"1935",m:"布面油畫",v:0,p:"微笑的通道。"},
+ {t:"First Stone (Pierre première)",y:"1947",m:"布面油畫",v:0,p:"第一塊石頭。唐吉本展 2 件經總數核對（57 件）確認無誤。"}]},
+{n:"艾琳・萊斯・培雷拉",en:"Irene Rice Pereira",b:1902,d:1971,intro:"美國抽象畫家，設計實驗室（Design Laboratory）創辦人，主張「忠於材料」。",works:[
+ {t:"Projecting Planes",y:"1947",m:"布面油畫",v:0,p:"突出的平面：輕質亞麻布上薄底，層層塗抹不同濃稠度的顏料，珊瑚色垂直矩形帶有顆粒表面，黑色線條區則以光滑琺瑯漆構成，展現幾何美學與材料實驗。"}]},
+{n:"葛楚・格拉斯・葛林",en:"Gertrude Glass Greene",b:1904,d:1956,intro:"美國抽象藝術家協會（American Abstract Artists, AAA）創始成員，美國最早從事非具象浮雕雕塑的藝術家之一，融合立體主義、俄國構成主義與新造型主義。",works:[
+ {t:"Composition",y:"1940",m:"木板油彩",v:0,p:"構圖：將瑪森耐板、膠合板等木片拼貼於支撐板上，灰色形體的紅色邊緣與唯一的箭頭引導視線，形體令人聯想兒童積木，展現雕塑性繪畫的立體感。"}]},
+{n:"拉爾斯頓・克勞福",en:"Ralston Crawford",b:1906,d:1978,intro:"加拿大裔美國畫家，精確主義代表。",works:[
+ {t:"Mountain Bird Maru",y:"1947–49",m:"布面油畫",v:0,p:"山鳥丸（船名）。"}]},
+{n:"伊利亞・波洛托夫斯基",en:"Ilya Bolotowsky",b:1907,d:1981,intro:"俄國裔美國抽象畫家，美國抽象藝術家協會早期成員。",works:[
+ {t:"Untitled",y:"1936–37",m:"布面油畫",v:0,p:"無題。"}]},
+{n:"莫里斯・路易",en:"Morris Louis",b:1912,d:1962,intro:"美國色域繪畫（Colour Field）代表，以「暈染」技法與《面紗》（Veils）系列著稱；畫作去世後由遺產管理以希伯來字母命名。",works:[
+ {t:"Dalet Tet",y:"1959",m:"壓克力樹脂（Magna）畫布",v:0,p:"屬《面紗》系列：未上底膠的畫布使顏料如染料般滲入布面；標題取自希伯來字母第 4 字母 dalet 與第 9 字母 tet。"}]},
+{n:"阿德・萊因哈特",en:"Ad Reinhardt",b:1913,d:1967,intro:"美國抽象表現主義畫家，後走向極簡與單色繪畫。",works:[
+ {t:"Number 1, 1951",y:"1951",m:"布面油畫",v:0,p:"1951 年第 1 號。"}]},
+{n:"葛瑞絲・哈蒂根",en:"Grace Hartigan",b:1922,d:2008,intro:"美國第二代抽象表現主義代表，紐約畫派中少數女性成員；1960 年代轉向具象。",works:[
+ {t:"Harvester",y:"1966",m:"布面油畫，作於美國馬里蘭州巴爾的摩",v:0,p:"收穫者：轉型期畫布，保留抽象表現主義的大筆觸，同時以綠、紫薄染打底，再以黑色粗線勾勒、黃橙厚塗，秋收的聯想呼之欲出。"}]},
+{n:"理查・迪本康",en:"Richard Diebenkorn",b:1922,d:1993,intro:"美國灣區具象運動代表，晚期《海洋公園》系列為抽象與風景的融合。",works:[
+ {t:"Ocean Park No. 32",y:"1970",m:"布面油畫",v:0,p:"海洋公園第 32 號。"}]},
+{n:"羅伯特・勞森伯格",en:"Robert Rauschenberg",b:1925,d:2008,intro:"美國新達達與普普藝術先驅，以「混合媒材」（Combine）與絲網版畫著稱。",works:[
+ {t:"Round Sum",y:"1964",m:"油彩、墨水與絲網印刷畫布",v:0,p:"油彩、墨水與絲網印刷並用的作品。"}]},
+{n:"海倫・法蘭肯瑟勒",en:"Helen Frankenthaler",b:1928,d:2011,intro:"美國抽象表現主義／色域繪畫代表，發明「浸漬暈染」（soak-stain）技法，影響路易與諾蘭。",works:[
+ {t:"Blue Jay",y:"1963",m:"布面油畫",v:0,p:"藍鳥（藍松鴉）：將松節油稀釋的顏料傾注於未上底膠的生畫布上，以打洞的咖啡罐控制顏料流動，顏料滲入布面、形成光暈般的效果，構圖呼應自然形態而不直接描繪。注意：阿德雷德站另展的《蝴蝶夫人》（2000 木刻）為南澳美術館自家藏品，不在台北展。"}]}
+];
+
+// 每件作品的深入介紹，依英文原題對應；內容綜合南澳美術館標籤手冊解說與畫面本身撰寫
+var DETAILS = {
+"The Quarriers":"米勒是法國寫實主義與巴比松派的領軍人物，終生描繪農民與勞動者。這幅早期作品畫的是採石工人合力撬開巨石：身體被重量壓得傾斜變形，臉部只粗略交代，因為他們代表的不是某個人，而是所有無名的勞動者。\n\n標籤手冊特別點出其中的提問——這些工人正在清除土地、為鐵路讓路，米勒要觀者想一想「進步的代價」由誰承擔。看這幅畫時，可以留意人物姿勢的角度，那正是勞動重量的所在。",
+"The Shepherd's Star":"布勒東同屬寫實主義，但與米勒的粗礪不同，他筆下的農民被浪漫化、理想化：畫中女子身形高大、姿態莊重，近乎紀念碑式的英雄人物，而非現實中疲憊的勞動者。\n\n她肩後那顆亮星是御夫座的五車二（Capella，拉丁文意為「小母羊」），也就是俗稱的「牧羊人之星」，是夜空第六亮的星。布勒東生前深受美國收藏家喜愛，許多作品今日藏於美國；他的《拾穗者之歌》曾被第一夫人艾蓮娜・羅斯福稱為「美國人最喜愛的藝術品」——但本展展出的是這幅《牧羊人之星》，不是那一幅。",
+"Still Life":"這是畢沙羅 22 幅靜物畫中的第一件，也是靜物展區中最早的一件。畫面題材完全傳統——陶碗裡的火腿、蘋果、麵包、懸掛的餐具、玻璃壺中的紅酒——但畫法一點也不傳統：他用畫刀把大量顏料直接堆上畫布，不抹平，留下近乎雕塑的厚重肌理。\n\n換句話說，這幅畫真正的主角不是食物，而是顏料本身與作畫的過程。19 世紀對顏料物質性的這類實驗，正是 20 世紀抽象繪畫的先聲。現場不妨側身看畫面表面的起伏。",
+"Peasants Resting":"1879 年起，畢沙羅畫了許多戶外人物：樵夫、洗衣婦、農民。這幅畫中兩名農婦與一名孩童在林蔭小徑邊休憩，斑駁光影落在她們身上，遠處第四個人物正走來，平衡了構圖。\n\n畢沙羅早年受寫實主義大師庫爾貝影響，關心勞動者的疲憊與不加修飾的姿態；但他同時以印象派的眼睛捕捉瞬息的光色。寫實的關懷加上印象派的光，正是這幅畫的雙重性格。他也是唯一參加全部八屆印象派展覽（1874–1886）的畫家。",
+"Antonin Proust":"馬內既非寫實主義、也非印象派，而是兩者匯流之處；《草地上的午餐》與《奧林匹亞》被視為印象派巔峰的先聲。這幅肖像畫的是他的摯友普魯斯特——政治家、記者，1881–82 年出任法國美術部長。\n\n馬內用了沿襲數百年的三刻身姿勢與莊重神情，符合畫中人的身分；但筆觸豪邁隨意，帶著即興感。這種「隨意」其實經過反覆修改才達成，帽子一帶尤其明顯——近看可以找到他塗改的痕跡。",
+"Crepuscule in Opal, Trouville":"惠斯勒的繪畫在當時被視為激進的抽象。他在倫敦與巴黎之間工作，深受日本浮世繪影響：不對稱構圖、平面性、空氣透視，都化進了他的畫布。\n\n這幅特魯維爾海岸幾乎只剩下海岸線、地平線與雲形。標題中的 crepuscule 是法文「暮色」，他以蛋白石形容色彩——柔和灰調之中，透出藍、紫、橙、粉的細碎微光。惠斯勒追求的是「和諧」，顏色只剛好夠描述海與天，多一分都嫌吵。",
+"Victoria Dubourg":"德加畫的是同為畫家的摯友維多利亞・杜布爾。她前傾而坐、直視觀者，像正與人交談；深色素樸的洋裝襯出雙手，旁邊梳妝台上的花瓶花束，暗指她花卉靜物畫家的身分。\n\n杜布爾當時二十多歲，剛接到法國政府委託，臨摹羅浮宮一幅義大利文藝復興繪畫。當時巴黎美術學院不收女性（至 1897 年才開放），她靠私人學習與在羅浮宮臨摹大師自學，也是在臨摹同一幅畫時認識了未來的丈夫法丹-拉圖。本展另有杜布爾自己的靜物畫，兩件可以對照著看。",
+"Avenue at Chantilly":"塞尚 1870 年代曾與印象派一起展出，1880 年代轉向更分析性的畫法：把自然理解為圓柱、球體與圓錐等幾何形。他不在乎幻覺式的逼真，而是讓構圖多面展開，同時強調畫布的平面。\n\n畫中林蔭道盡頭是一座藍灰色屋頂的房子。樹木與屋頂的斜面平行，路尾的籬笆柱呼應窗戶的矩形，屋頂的藍又出現在前景陰影裡，土地的土色則重現在緊閉的百葉窗上。這些重複讓畫面在「向後退的深度」與「平面」之間來回擺盪——這正是塞尚要的效果。",
+"Water Lilies":"站在這幅逾兩公尺高的巨作前，很容易有被畫面吞沒的感覺。莫內畫的是吉維尼自家花園的睡蓮池：沒有地平線，水、植物與天空的倒影融成一片統一的表面，平面得令人暈眩，整體卻異常寧靜。\n\n他以書法般的筆觸暗示而非描繪自然形體，色調以藍、綠、紫為主，但近看花朵，色彩複雜得多——不同顏料在筆上並置、直接在畫布上旋開，留下厚厚的色塊，退遠了才融合。據托雷多美術館研究，此作可能與巴黎橘園美術館環景《睡蓮》計畫有關，是其中《晨曦》一組的習作。",
+"Still Life with Flowers and Peaches":"杜布爾以花卉與靜物見長，這幅 1874 年的作品是典型例子：編籃裡堆滿桃子，旁邊散放幾顆，右側一束白花，深色背景把果實的粉紅與花瓣的白襯得格外明亮。\n\n與同展畢沙羅同期的《靜物》對照很有意思：畢沙羅用畫刀堆顏料、挑戰傳統；杜布爾則延續荷蘭靜物畫的細膩傳統，講究質感與光影——桃子表皮的絨毛感、籃子的編紋都交代得一絲不苟。在女性被排除於學院之外的年代，她靠臨摹大師練出這身功夫。",
+"In the Garden at Maurecourt":"莫莉索是 1874 年首屆印象派展覽中，唯一以本名參展的女性。當時女性被排除在國立美術學院之外，她出身富裕家庭，靠私人課程與在羅浮宮臨摹大師自學，在那裡結識馬內（後來嫁給他的弟弟）與莫內。\n\n她的畫風與男性印象派畫家相近——豐富色彩、鬆動筆觸、戶外寫生——但題材不同：她畫的是自己社交圈中女性的生活。這幅畫裡，兩名戴帽的女孩坐在莫爾庫爾花園的草地上，一個回頭看向觀者，筆觸輕快得幾乎要把草地畫成一片流動的綠。",
+"Road at Wargemont":"雷諾瓦是印象派創始成員，1874 年與莫內一起在攝影師納達爾的工作室辦了那場著名的展覽。他以寶石般明亮的色彩著稱，擅長把顏料畫在未乾的底層上，讓顏色彼此微妙融合，營造柔焦般的氛圍。\n\n這幅畫是緩坡與蜿蜒小徑，顏料薄薄地刮、拖過畫面，帶著即興感，彷彿他臨時起意，要在暴風雲壓下來之前把這片風景留住。畫面因此有一種安靜的流動感。",
+"The Green Jardinière":"畫中女子側身而坐，穿著露肩的白衣，目光望向右側那盆放在綠色大花盆（jardinière）裡的植物——標題說的「綠色花盆」正是畫面右半邊的主角，與人物分庭抗禮。模特兒是雷諾瓦的妻子艾琳・夏里戈，兩人 1882 年結婚前後，他多次以她為模特兒。\n\n1880 年代初雷諾瓦正處於轉變期，開始對印象派的鬆散感到不安，嘗試更堅實的造型；這幅畫的人物輪廓比他 1870 年代的作品明確，背景卻仍是印象派式的鬆動筆觸，新舊兩種語言並存在同一畫面。",
+"Street in Tahiti":"高更 1891 年第一次遠赴大溪地，想尋找脫離西方藝術傳統的畫風；但他失望地發現，一個世紀的殖民已侵蝕了當地原住民文化。他在那裡的作品並非大溪地的真實寫照，而是他對「西方影響到來之前」的幻想；標籤手冊也直言，他與太平洋島民的互動多具剝削性、甚至虐待。\n\n這是他抵達後最早的作品之一：大膽的曲線輪廓、簡化的形體，綠、紫、粉、藍、黃如電光般並置。前景那個沉思憂鬱的人影，在他多件作品中反覆出現，為明亮的街景添了一層陰影。",
+"Regatta at Trouville":"這幅畫幾乎像一張未經構圖的快照：特魯維爾的夏日別墅依偎在英吉利海峽上方的懸崖邊，海上帆船點點，正在進行特魯維爾—多維爾帆船賽，有些船只用一兩筆就交代了。\n\n陽光、水氣與霧靄讓海與天在遠處融為一體，卡耶博特很可能是在 1884 年 7 月底或 8 月初戶外寫生完成的。他最出名的是巴黎街景，晚期則轉向地方風景；出身富裕家庭的他也是印象派的重要贊助者，收藏了莫內、雷諾瓦、畢沙羅的作品，後來捐給法國。他的畫法比印象派同儕更寫實，或許因此遲至死後一百年才有個展。",
+"The Open Air Breakfast":"這是一幕閒適奢華的戶外早餐，畫的全是蔡斯的家人：妻子艾莉絲戴著中國帽坐在桌邊，身旁是他們的嬰兒女兒，對面妹妹維吉尼亞躺在吊床上靠著圖案枕頭；蔡斯的妹妹海蒂戴著 17 世紀荷蘭式帽子，手持板羽球拍（羽毛球的前身）；左邊一隻狗在草地上打盹。\n\n蔡斯刻意炫示家人的品味：日本屏風、各式帽子、織品、青花瓷、盆栽熱帶植物，滿是進口的裝飾品。這不只是家庭寫照，也是美國印象派畫家向歐洲文化品味致意的宣言。",
+"Near the Beach, Shinnecock":"1891 年蔡斯離開曼哈頓，住到長島希恩科克丘陵。當地人嫌那片土地荒涼，他卻看見了它的美，用色彩與筆觸把貧瘠的海岸變成生氣勃勃的風景，還在那裡辦了夏令畫校。\n\n前景以鬆散的綠、黃、褐色點觸暗示野花遍布的原野，一位衣著優雅的女子帶著孩子漫步其中，衣服的白與紅點亮了周圍的大地色；上方細雲劃過湛藍天空。蔡斯畫過許多這個景色的版本，每一幅都保持著彷彿捕捉瞬間的即興感。",
+"Flower Field near Leiden":"希契柯克是旅居荷蘭的美國畫家，幾乎專畫荷蘭花田。這幅畫前景是整片黃色鬱金香，中景依序是紫、粉、紅的花帶，遠處農舍與風車在霧氣中若隱若現——荷蘭花田最經典的水平色帶構圖。\n\n他把花田畫成近乎抽象的色層：近看是一朵朵花，退遠只剩色帶的韻律。這種把風景簡化為水平色階的作法，正是印象派影響下美國畫家在歐洲的典型探索。此作由畫家遺孀捐贈給托雷多美術館。",
+"Wheat Fields with Reaper, Auvers":"1890 年 5 月 20 日，梵谷搬到巴黎北方 27 公里的小鎮奧維，在那裡度過生命最後兩個月，7 月 29 日去世。短短兩個月他畫了約 74 件作品，許多是周圍的麥田與夏日收穫。\n\n他在給弟弟西奧的信中，表達了對奧維風景之美與鄉村性格的滿足。對梵谷而言，色彩與肌理是傳達感受的核心：他直覺地、甚至實驗性地用色，不為描繪而為宣洩情感。金黃麥田中的收割者，也呼應他 1889 年信中以收割比喻生死的思索——人如麥子，成熟了便被收割。",
+"Flower Market, Paris":"范戈德生於托雷多，在紐約師從蔡斯，1894 年赴巴黎——當時巴黎是藝術表達與實驗的中心，吸引了大批美國與澳洲藝術家。他在巴黎住了五年，回到美國後定居托雷多，1912 年把這幅畫捐給托雷多美術館。\n\n畫中的巴黎街景今日看來經典，當時卻是全新的：19 世紀中後期巴黎大改造，拓寬街道、拆除老舊房屋，建起我們熟悉的林蔭大道與美術學院派建築。他的筆觸是印象派式的，但色調比同儕沉穩——灰撲撲的建築與天空，只靠花束的粉紅與鵝黃提亮。",
+"The Flying Horses":"色彩鮮豔的旋轉木馬與衣著光鮮的乘客、旁觀者，是普倫德加斯特鍾愛的題材。他常去波士頓近郊納漢特的海濱遊樂園速寫，再把速寫轉化為創新繪畫：寬闊的亮色筆觸把場景簡化成單純的形體。\n\n他刻意拒絕傳統透視與明暗塑形——那些製造深度幻覺的技巧——轉而強調畫布的平面。世紀之交的新一代畫家擁抱裝飾性美學，重視圖案、表面與誇張的色彩，普倫德加斯特正是其中一員。",
+"Entrance to the Grand Canal, Venice":"席涅克是新印象派一員，這派畫家希望繪畫有科學基礎：借用光學與色彩理論，以小點純色並置，退遠後在眼中融合成完整影像，也就是點描派／分割主義。\n\n但席涅克用的不是小點，而是明亮純色的小矩形，色彩出乎意料地鮮豔。退遠看，分割的筆觸讓畫面閃爍，正好模擬威尼斯大運河口起伏的水面與聖馬可大教堂前搖晃的船隻；近看，則只剩一塊塊抽象的色磚。建議現場來回走動，體驗兩種看法。",
+"Cathedral Woods, Monhegan Island":"亨利是美國「八人畫派」領袖，主張藝術應描繪真實生活，多畫城市與人物；但這幅緬因州蒙希根島的森林，展現了他風景畫的一面。蒙希根島是美國藝術家熱愛的寫生地，島上這片雲杉林因樹幹筆直如教堂柱子而得名。\n\n畫面幾乎被垂直的樹幹填滿，陽光從林冠縫隙灑下，在地面形成金黃的光斑，與深綠、近黑的陰影強烈對比。厚重的顏料與直接的筆觸，帶著亨利一貫的活力——他教學生「畫得像在生活」，這片森林正是如此。",
+"The Abduction of Europa":"伯納爾是納比派創始成員，這派自視為現代主義的先知，融合印象派、象徵主義、景泰藍主義與抽象，卻沒有統一風格。\n\n他像古代歷史畫家一樣取材神話：宙斯迷戀公主歐羅巴，化身白牛把她渡海劫走。伯納爾以虹彩般的藍與橙捕捉地中海海岸的落日，互補色在畫布上彼此激盪、閃爍。色彩華麗得不像真實，為神話場景添了夢境般的質地。",
+"La Salle Clarac (The Clarac Gallery)":"這是一幅「畫人們在美術館看藝術」的畫：羅浮宮希臘羅馬古物展廳裡，展櫃塞滿了古物。惠亞爾受一位瑞士收藏家委託，為其宅邸畫四幅畫；他把觀者放進一個每個表面都填滿細節的室內，古物櫃像在邀請你參與這場視覺盛宴。\n\n左緣被裁切的人物，強化了展廳擁擠、感官豐富的幽閉感；這幅畫把巴黎帶進委託人的家，讓兩座城市的兩個房間彼此對話。惠亞爾以室內景成名，早年畫與母親、姊姊同住的巴黎公寓，圖案壁紙與家具正是他所屬階級的品味寫照。",
+"Dancer Resting":"馬諦斯與畢卡索同時代、既是對手也是朋友，卻走出完全不同的路：相對於立體派的切面形體與中性色調，他強調平面、大膽線條與鮮豔得驚人的色彩，震驚當時藝壇，被稱為「野獸派」。\n\n畫中模特兒是他最愛用的莉迪亞・德萊克托爾斯卡婭，毫無拘束地癱坐在椅子上休息。線索顯示這是他的工作室：右下作畫桌、右上畫架上未完成的畫、盆栽與圖案壁紙。她黑白上衣呼應背景的裝飾，綠裙高衩露出雙腿。馬諦斯以界線分明、近乎平塗的色塊塑造人體與房間，幾乎不用陰影，徹底取消立體幻覺。",
+"Baltic, A Recollection":"費寧格在紐約長大到 16 歲，移居德國後成為德國表現主義與包浩斯前衛風格的代表人物；納粹崛起後，他於 1936 年被迫逃回美國，定居紐約。這幅畫作於 1947 年，是對波羅的海的「回憶」——他早年在德國常畫波羅的海沿岸。\n\n他在巴黎立體派全盛時期受其影響，以平面組織空間；但畫面同時瀰漫著他獨有的神秘與驚奇。他說：「所見之物必須經過轉化與結晶，才能成為一幅畫。」稜鏡般的切面，正是這種結晶。",
+"Composition with Red, Blue, Yellow, Black, and Grey":"蒙德里安把畫面分割成白色方塊與大小不一的彩色矩形，以粗黑線分隔。構成元素只有幾何形，顏色只有黑、白、灰與三原色。黑線刻意不觸及畫布邊緣，製造曖昧的空間感，形體彷彿在前突與後退之間懸浮。\n\n這是他 1920 年代發展出的激進新風格——新造型主義。他放棄描繪可辨認的題材，探索線條、形體與色彩之間的微妙關係，相信對立力量取得平衡時所生的清晰與統一，能為社會帶來正面影響。此作與莫內《睡蓮》同為 1922 年，兩種截然不同的語言並置，正是本展的用心。",
+"In the Garden":"弗斯曼先在芝加哥學畫，再赴巴黎的格蘭德・肖米耶學院與朱利安學院。他是第一代印象派之後的世代，承襲了許多印象派理想。\n\n這幅畫構圖不尋常：女主角背對觀者，完全沉浸在茶席與花園中的其他人物裡，重點不在肖像、而在場景本身，邀請觀者揣想人物之間的互動關係。靈感或許來自雷諾瓦著名的「休閒女性」肖像。此作曾於 1909 年芝加哥藝術中心他的個展展出。",
+"Along the River Front, New York":"華納在美國早年成名後赴巴黎，1903 年在朱利安學院上課，其後遊歷義大利、德國、西班牙、荷蘭寫生。1909 年回美國，加入康乃狄克州老萊姆藝術聚落——當時美國印象派的重鎮之一。\n\n這幅畫的構圖與取景強化了觀看經驗，把目光引向當時還算新建的布魯克林大橋——現代性的象徵，後來更成為紐約市本身的象徵。快速的筆觸、用厚塗製造立體表面、色彩豐富的顏料，法國印象派的影響清晰可辨。",
+"Villas for Marionettes":"克利是戰前「藍騎士」與 1920 年代包浩斯兩大運動的要角，但他的作品難以歸入單一風格，兼具立體派、野獸派、奧費主義、超現實主義與抽象。他對色彩理論著迷，畫中色彩從濃烈飽和到幾乎看不見，變化極大。\n\n儘管學識深厚，克利的作品充滿童趣：1916 至 1925 年間，他用家中與工作室找到的材料，為年幼的兒子做了約五十個手偶（傀儡）。這幅 1922 年的《傀儡別墅》，說不定就是為那些手偶準備的迷你住宅。",
+"Night Spell":"霍夫曼的色塊彷彿向前爆出畫面、進入觀者的空間。他對比厚塗的立體顏料與薄染、亮色與中性底色，讓表面活起來；他稱這種感覺為「推與拉」——色調與形體在抽象畫中製造深度與運動幻覺的能力。\n\n四個大矩形主導構圖：兩塊熾紅與左側冷紫、下方綠色彼此平衡。色彩令人聯想都市夜晚——霓虹招牌與車燈在黑暗中發光——但霍夫曼的抽象美學，邀請觀者自行聯想。",
+"Esquisse pour 'La Ville' (Sketch for 'The City')":"雷捷在一戰法軍服役後，專注於巴黎的風格化抽象印象。他受立體派碎片化啟發，把鷹架、煙囪、路標、廣告等都市元素組合成萬花筒般的現代都市生活。這幅是大型作品《城市》的習作，原作現藏費城美術館。\n\n他談這個計畫時說：「我完全以純粹的平塗色彩構成一幅畫……藍、紅、黃的純色從畫中掙脫，侵入海報、櫥窗、路邊標誌與交通燈。色彩自由了，它本身就是一種現實。」明亮的色盤與抽象構圖，喚起工業大都會碎裂、動態、過度刺激的經驗。",
+"Woman in a Black Hat":"1908 年前後，畢卡索拒絕寫實再現，與布拉克共同發展出「分析立體派」：把題材——肖像、靜物或風景——當作待分析的問題，以形體與平面的組合呈現，彷彿同時從四面八方觀看。色調限制在深色範圍，人物與背景的界線隨之瓦解。\n\n這幅畫屬於畢卡索以伴侶兼藝術家費爾南德・奧利維耶為模特兒的一系列繪畫與雕塑。他用這套新語彙描繪她，在探索陌生表現領域的過程中不斷微調。一段私人情感，就此成為現代藝術革命的見證。",
+"Still Life with Fish":"布拉克最早的作品色彩濃烈、筆觸鬆散，帶明顯印象派影響；1905 年受野獸派吸引，1907 年在秋季沙龍看了塞尚回顧展後，轉向幾何形體的探索，最終成為立體派——兩大核心是幾何與同時多視角。一戰後，他的立體派軟化，具象元素重新出現。\n\n這幅畫作於二戰期間、巴黎被佔領之時。一頓有魚與檸檬的簡樸餐食，被畫成圖案的研究：他把畫面不同平面壓平，成為單一、高度裝飾的質地與形體表面。戰時物資匱乏的日常，在畫中變成了裝飾的秩序。",
+"Variations in Red":"希勒是精確主義的代表，這種美國風格以銳利輪廓、平面化的工業題材著稱——工廠、摩天樓、火車。他同時是攝影師與畫家。\n\n這幅畫可能取材自他自己的照片，是他多次描繪麻薩諸塞州巴拉德維爾一座廢棄磨坊的其中一幅。他把建築轉化為簡化的幾何形：珊瑚到橙到酒紅的紅色層次，界定磚牆的受光與陰影；藍色暗示天空或鄰近河流的倒影，綠色矩形可能是附在磚上的青苔。建築元素雖可辨認，標題卻表明他更在意探索色調的細微差別。",
+"The Trapeze":"七名雜技演員以扭曲的姿勢擠在這幅直式畫布的狹窄空間裡。每個人似乎都在表演中途，但壓縮的空間、與地板和其他身體的接近，讓任何表演都不可能。貝克曼的人物閉著眼、戴著面具、神情落寞，透著疏離甚至孤獨；卡通式的簡化五官與酸性的色彩，加深了不安。\n\n左上倒吊的演員很可能是隱藏的自畫像，藏在小丑妝之下——他是唯一望向觀者的人。貝克曼常以馬戲團與歌舞表演者探討現代社會的虛偽；這種悲觀源於他一戰時擔任戰地醫護的創傷經驗。",
+"Paul Guillaume":"莫迪利亞尼畫的是藝術商兼作家保羅・紀堯姆在家中的樣子：形體簡化、色彩受限、空間壓平。背景的玻璃書櫃與直立鋼琴，透露畫中人的興趣——紀堯姆是當代歐洲繪畫與非洲傳統藝術的推手，收藏了重要的雕塑與面具。\n\n莫迪利亞尼把他的五官——眉、眼、鼻、口、鬍鬚——簡化到最基本。扁平的臉與深色的眼睛，呼應紀堯姆收藏的非洲面具。20 世紀初，非洲藝術深受歐美藝術家珍視，為想脫離西方傳統的畫家提供了關鍵的範式與靈感，儘管他們對這些物件在原文化中的意義往往所知甚少、也無興趣。",
+"The City of Paris":"德洛涅在立體派興起之際開始創作，實驗過立體派後發展出自己的版本，強調稜鏡般的色彩；他與妻子索尼亞稱之為「立體奧費主義」。\n\n畫中是巴黎的象徵艾菲爾鐵塔，人物姿勢借自龐貝出土的羅馬壁畫「三美神」。把古典主義帶進 20 世紀的藝術表達，這幅畫成為對現代性與巴黎一切的禮讚——古代女神與鋼鐵高塔，在碎裂的色彩中並置。",
+"Homage to the Square: White Setting":"最簡單的題材也能提供無窮的實驗機會。這是亞伯斯數百幅《向正方形致敬》之一，全部描繪不同顏色的重疊正方形——每幅三個，或如這幅四個——以實色呈現。他仔細挑選每個顏色如何與其他顏色互動，相信每個色調的獨特性質，唯有在與他色的關係中才能被認識。\n\n為確保系列一致，他在受控條件下作畫：瑪森耐板粗糙面塗至少六層白底，用畫刀直接塗未調和的管裝油彩；由內向外畫以免滴落的習慣，是跟當油漆匠的父親學的。",
+"Self Portrait":"希臘出生的義大利藝術家基里訶，1900 年在雅典理工學院學藝，1909 年移居米蘭，開始發展新的視覺語言；1911 年到巴黎，與立體派及後來的超現實主義者往來。他在巴黎發展出「形而上藝術」理論：大膽的義大利建築、空無一人、令人不安的物件並置，暗示構圖意在表達字面題材之外的意義。\n\n這幅雙重自畫像中，他同時把自己畫成血肉之軀——大膽地望出畫布——和大理石半身像，半身像彷彿茫然地盯著真人。哪一個才是「真正的」藝術家？這正是形而上繪畫要問的問題。",
+"Synchromy, Blue-Green":"1913 年，麥克唐納-萊特與摩根・羅素借鑑立體派與色彩理論，推動抽象繪畫的邊界：放棄現實題材與可辨認的圖案，純粹以色彩表達觀念。他們稱之為「同步主義」（Synchromy，意為「與色彩一起」），是美國藝術家創立最早的抽象運動之一。\n\n他在 1916 年——也就是畫這幅畫的那年——說：「我努力使藝術擺脫一切軼事與插圖，使之純化，讓觀者的情感完全成為『美學的』，如同聆聽音樂。」畫面只有鮮豔的色彩，構圖卻動態迷人：左上暖紅與橙的簇聚，彷彿在佔據大部分畫面的冷色不規則形體中輻射能量。",
+"Still Life with a Bottle":"莫蘭迪既是畫家也是版畫家，專畫靜物——花瓶、瓶子、碗——像一班固定演員般反覆重新擺放。物件的熟悉與一致，讓他能專注於形體、色彩、光線與空間這些繪畫元素。看似簡單的擺設，他有時花上數天在工作室調整，只為達成微妙的和諧。\n\n這幅畫展現他賦予卑微題材永恆感與莊嚴感的能力：色盤限制在白、灰、黃的窄幅範圍，沒有深色陰影與強烈對比，物件因此有一種逼近觀者的存在感。",
+"Ides of March":"尼科爾森以化約主義聞名：從 1923 年自認第一幅全然抽象的畫，到 1930 年代初極少色彩、許多純白的低浮雕構成主義作品，他追求圓、方、矩形精心安排的和諧平衡。他相信人類生活的每一面都受形體與色彩制約，抽象能成為普遍理解的語言——從建築、字體到工業設計皆然。\n\n他的美學在幾何的純粹與對可見世界的微妙暗示之間擺盪。這幅晚期作品構圖精妙，體現抽象與具象的張力：標題指公元前 44 年 3 月 15 日凱撒遇刺之日，動態的推擠與弧線、有限的肉色調，暗示碎裂中的後立體派人體在劇烈運動。",
+"Am2":"莫霍利-納吉與同代許多藝術家一樣，相信社會需要一種能重建、服務更美好未來的新藝術。他的烏托邦理想，是把當代科技整合進藝術與設計的各個方面；他宣稱：「新世界需要構成主義，因為它需要不欺騙的基本要素。」1923 年他甚至把繪畫的製作外包給工業製造商。\n\n1920 年他放棄具象，追求非客觀抽象，創作橫跨繪畫、攝影、電影、雕塑、廣告、產品設計與舞台設計，目標是統一藝術、工業與科技。這幅《Am2》屬這段特別豐產的時期：以色彩、抽象與透明性描繪複雜的幾何關係。納粹上台後他被迫逃離德國，1937 年移居美國，任芝加哥新包浩斯主任。",
+"Passage of a Smile":"唐吉是堅定的超現實主義者，作品喚起奇異、荒蕪、彷彿太初的風景。這些畫不描繪任何可辨認的地方或題材，但形體、色彩與空間安排暗示一個夢境般的世界，與現實相呼應。他通常採用低地平線，強化那種張力：一邊想理解影像，一邊被顛覆理解的元素拉扯。\n\n《微笑的通道》（1935）與《第一塊石頭》（1947）中那些逼近的奇異形體，體現他獨特的視覺語言與對潛意識深處的持續挖掘。灑在他風景上的光永遠荒涼、冰冷、超凡，強調觀者正被吸入脫離常規現實的空間。",
+"First Stone (Pierre première)":"這是唐吉本展的第二件，作於 1947 年——他已移居美國。與 1935 年的《微笑的通道》並置，可以看到他十餘年間一貫的語言：低地平線、荒蕪的空間、無法命名的生物形體在冷光中投下長影。\n\n超現實主義者相信夢境與潛意識是創作的源泉；唐吉不畫夢的內容，而畫夢的「質地」——那些似曾相識卻無法指認的形體。標題「第一塊石頭」同樣不提供線索，觀者只能在形體之間自行尋找秩序。",
+"Projecting Planes":"培雷拉在紐約求學、遊歷歐洲，接觸立體派、構成主義與包浩斯的美學——各以不同方式運用幾何形與非傳統材料。回紐約後她發展出自己的風格，創辦工業藝術學校「設計實驗室」，核心原則之一是「忠於材料」：擁抱媒材的自然特質，不加以掩飾。\n\n這幅畫展現她的幾何美學與對材料潛能的探索：輕質編織亞麻布只塗薄薄的商業底漆，讓布紋透出來；其上層層塗抹不同濃稠度的顏料，包括以畫刀橫向抹上的膏狀厚層。右下角珊瑚色垂直矩形表面如卵石般顆粒分明，黑色線條區則是光滑的琺瑯漆——同一畫面，兩種完全不同的觸感。",
+"Composition":"葛林是美國抽象藝術家協會創始成員，1935 年開始實驗抽象浮雕構成，創造介於繪畫與雕塑之間的混合作品，常被認為是第一位這樣做的藝術家。她融合立體派、俄國構成主義與新造型主義。這件作品的立體性讓觀者以不同於平面畫布的方式與之互動——從不同角度觀看，經驗隨之改變。\n\n小細節如灰色形體意想不到的紅色邊緣，注入俏皮感，形體本身令人聯想兒童的木積木。她把瑪森耐板、膠合板等木片切下、黏在支撐板上，硬線條與尖角之間，只有一道曲線錨定構圖。儘管拒絕再現，她留了一個可讀的元素：一支箭頭，引導視線繞行作品。",
+"Mountain Bird Maru":"標題是船名——「丸」是日本商船常用的船名後綴。克勞福是精確主義畫家，擅長把工業與機械題材簡化為銳利的幾何形；這幅畫把一艘船拆解成大塊的藍綠、黃、橙與灰色平面，只留下「RU」等字母碎片與類似船體結構的線條，讓觀者從抽象形體中拼湊出船的意象。\n\n1940 年代後期，克勞福的畫風由精確主義的清晰描繪轉向更抽象的構成，這幅 1947–49 年的作品正是轉變期的例子：題材還在，但已被色彩與形體的關係取代。",
+"Untitled":"波洛托夫斯基是俄國裔美國抽象畫家，美國抽象藝術家協會早期成員，深受蒙德里安新造型主義影響，但這幅 1936–37 年的《無題》走的是另一條路：不規則的切面形體彼此重疊，灰、褐、白與深藍交錯，只在邊緣點綴一小塊紅。\n\n1930 年代的美國抽象藝術家在歐洲前衛與本土現實之間尋找自己的語言。這幅畫的形體帶有立體派的碎裂感，卻已完全脫離可辨認的題材——抽象不再需要藉口，形體本身的推擠與平衡就是內容。",
+"Dalet Tet":"路易是色域繪畫的早期實踐者：大片實色橫掃畫面，製造極度平面的錯覺。色域繪畫是抽象表現主義的一支，把色彩推到所有元素之上。\n\n他使用相對新穎的合成聚合物顏料，稀釋到低黏度以便在畫布上流動；未上底膠的畫布使顏料如染料般滲入布面，而非停留在表面。他以主題系列作畫，從不命名，去世後留下四百多件無題作品，遺產管理人以希伯來字母為《面紗》系列命名——這幅的 dalet 與 tet 分別是第 4 與第 9 個字母。",
+"Number 1, 1951":"萊因哈特早年是抽象表現主義畫家，1950 年代逐漸走向極簡與近乎單色的繪畫。這幅 1951 年的作品已接近他後來著名的「黑畫」：乍看是一片黑，凝視之後，才慢慢分辨出深淺略有差異的格狀色塊。\n\n他認為繪畫應該排除一切外在的東西——圖像、色彩的喧鬧、筆觸的表演——只留下繪畫本身。這種近乎冥想的觀看經驗，與同展霍夫曼、法蘭肯瑟勒的奔放形成強烈對比：抽象可以是爆發，也可以是沉寂。現場請給它一點時間，眼睛適應後，格子會浮現出來。",
+"Harvester":"哈蒂根是 20 世紀中葉抽象表現主義圈的要角，卻始終從可見世界汲取靈感。1960 年代她展開新的風格探索，一位評論家形容：形體更寬大、更明顯具象，大型的有機形體被粗黑輪廓包圍，不斷從顏料中浮現。\n\n《收穫者》是這段時期的轉型之作：保留抽象表現主義寬闊、揮灑的筆觸，同時轉向具象。她仔細地層層薄染油彩，先綠與紫，再加粗黑輪廓與不透明的黃橙覆層。這組色彩喚起秋收季節的聯想——標題與色盤互相印證。",
+"Ocean Park No. 32":"二戰後巴黎不再是藝術卓越與實驗的中心，美國、尤其紐約成為全球藝術超級強權，迪本康正是在這樣的環境中出道。他在西岸長大，戰時服役駐紮紐約，得以觀看美國最重要的藝術收藏。起初他與抽象表現主義者往來，以大膽幾何形探索光與色；1950 年代卻回歸具象，成為灣區具象運動的領袖，結合抽象表現主義的情感表現力與更圖像化的手法。\n\n1967 至 1988 年，他創作了一百多幅《海洋公園》系列，以加州聖塔莫尼卡的工作室所在社區命名。靈感來自窗外海濱與建築的景色——儘管他承認自己在意的不是描繪景色，而是整體的觀感與氛圍。他說：「所有繪畫都始於一種情緒、一種與事物或人的關係、一個完整的視覺印象。」",
+"Round Sum":"勞森伯格的創作橫跨繪畫、雕塑、版畫、攝影與表演。1950 年代他開始製作所謂「混合媒材繪畫」，把繪畫表面與現成影像、文字、偶爾還有實物拼貼在一起。這幅《Round Sum》中，他把取自大眾媒體的絲網印刷照片，與三原色的大片油彩、印刷油墨並置。\n\n他選的影像——自由女神像、軍用直升機、建築工地、帆船——喚起都市環境，或許暗指當時的社會與政治議題：1964 年作此畫時，美國正升高在越南的軍事介入。作為現代藝術的先驅，勞森伯格挑戰了抽象表現主義的主導地位；他對日常物件與影像的興趣，與同代非再現繪畫形成對比。",
+"Blue Jay":"法蘭肯瑟勒是抽象表現主義的重要人物，強調顏料的施加方式，發展出她稱為「浸漬暈染」的技法，以油彩營造水彩效果。她把未上底膠、更吸水的生畫布鋪在地板上，用打了洞的咖啡罐把松節油稀釋的顏料傾注其上，形成大片色潭，有時任其乾燥，有時以刷子或滾筒推開。油滲入畫布，顏料與表面融為一體，多餘的油進一步擴散，在鮮豔色彩周圍形成光暈。\n\n透過偶然與她對材料的操控，她創造出呼應自然形體、卻不真正描繪它們的構圖。標題《藍鳥》提示了聯想的方向，但畫面拒絕被鎖定為任何具體形象——這正是色域繪畫的自由。"
+};
+
+// 作品圖像依 ARTISTS 攤平順序編號 assets/work-01.jpg … work-57.jpg，DIMS 為各圖像素尺寸
+var DIMS=[[700,932],[759,1000],[760,475],[760,960],[480,645],[500,374],[464,600],[400,500],[760,705],[700,652],[760,627],[700,573],[675,900],[400,522],[760,669],[500,329],[582,372],[700,611],[760,428],[600,482],[640,444],[760,575],[675,900],[760,580],[700,604],[760,968],[700,503],[760,647],[570,710],[760,600],[749,900],[327,393],[702,900],[315,315],[760,627],[500,326],[205,500],[713,1000],[760,491],[576,720],[760,437],[600,769],[700,683],[500,603],[400,500],[760,617],[735,900],[760,577],[327,459],[760,588],[500,449],[518,560],[500,532],[742,1000],[760,871],[564,764],[560,366]];
+var workSeq=0;
+ARTISTS.forEach(function(a){a.works.forEach(function(w){
+  workSeq++;
+  w.img="assets/work-"+(workSeq<10?"0":"")+workSeq+".jpg";
+  w.dim=DIMS[workSeq-1];
+  w.d=DETAILS[w.o||w.t]||"";
+});});
+
+var listEl=document.getElementById("list");
+var countEl=document.getElementById("count");
+var emptyEl=document.getElementById("empty");
+var qEl=document.getElementById("q");
+var cohort="all", verifiedOnly=false;
+
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function cohortOf(b){return b<1850?"a":(b<1890?"b":"c");}
+function badge(v){
+  if(v===1)return '<span class="badge ok">中文展名已公布</span>';
+  if(v===2)return '<span class="badge warn">媒體譯名，待官方確認</span>';
+  return '<span class="badge warn">中文展名未核實</span>';
+}
+function render(){
+  var q=qEl.value.trim().toLowerCase();
+  var html="", shownArtists=0, shownWorks=0;
+  ARTISTS.forEach(function(a,i){
+    if(cohort!=="all"&&cohortOf(a.b)!==cohort)return;
+    var works=a.works.filter(function(w){return !verifiedOnly||w.v===1;});
+    if(!works.length)return;
+    if(q){
+      var hay=(a.n+" "+a.en+" "+a.intro+" "+a.works.map(function(w){return w.t+" "+(w.o||"")+" "+w.p+" "+(w.d||"");}).join(" ")).toLowerCase();
+      if(hay.indexOf(q)===-1)return;
+    }
+    shownArtists++; shownWorks+=works.length;
+    html+='<article class="artist"><div class="rail"><div class="num">'+(i+1)+'</div>'
+      +'<div class="years">'+a.b+'–'+a.d+'</div></div><div>'
+      +'<h3>'+esc(a.n)+'<span class="en">'+esc(a.en)+'</span></h3>'
+      +'<p class="intro">'+esc(a.intro)+'</p><div class="works">';
+    works.forEach(function(w){
+      var title=w.v===0?esc(w.t):'《'+esc(w.t)+'》';
+      var orig=w.o?' <span class="orig">'+esc(w.o)+'</span>':"";
+      var cap=a.n+" "+(w.v===0?w.t:"《"+w.t+"》")+"（"+w.y+"）";
+      html+='<div class="work"><figure><button type="button" class="thumb" data-img="'+w.img+'" data-cap="'+esc(cap)+'" aria-label="放大檢視：'+esc(cap)+'">'
+        +'<img src="'+w.img+'" width="'+w.dim[0]+'" height="'+w.dim[1]+'" loading="lazy" decoding="async" alt="'+esc(cap)+'">'
+        +'</button></figure><div><div class="wyear">'+esc(w.y)+'</div>'
+        +'<h4>'+title+orig+badge(w.v)+'</h4>'
+        +'<p class="meta">'+esc(w.m)+'</p><p>'+esc(w.p)+'</p>'
+        +(w.d?w.d.split("\n\n").map(function(par){return '<p class="detail">'+esc(par)+'</p>';}).join(""):"")
+        +'</div></div>';
+    });
+    html+='</div></div></article>';
+  });
+  listEl.innerHTML=html;
+  emptyEl.style.display=shownArtists?"none":"block";
+  countEl.textContent="顯示 "+shownArtists+" 位畫家、"+shownWorks+" 件作品（共 53 位、57 件）";
+}
+qEl.addEventListener("input",render);
+document.querySelectorAll(".cohort").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    cohort=btn.getAttribute("data-cohort");
+    document.querySelectorAll(".cohort").forEach(function(b){
+      b.setAttribute("aria-pressed",b===btn?"true":"false");
+    });
+    render();
+  });
+});
+var vBtn=document.getElementById("verifiedOnly");
+vBtn.addEventListener("click",function(){
+  verifiedOnly=!verifiedOnly;
+  vBtn.setAttribute("aria-pressed",verifiedOnly?"true":"false");
+  render();
+});
+var dBtn=document.getElementById("detailToggle");
+dBtn.addEventListener("click",function(){
+  var brief=document.body.classList.toggle("brief");
+  dBtn.setAttribute("aria-pressed",brief?"false":"true");
+});
+render();
+
+var lb=document.getElementById("lightbox");
+var lbImg=document.getElementById("lbImg");
+var lbCap=document.getElementById("lbCap");
+listEl.addEventListener("click",function(ev){
+  var btn=ev.target.closest(".thumb");
+  if(!btn)return;
+  lbImg.src=btn.getAttribute("data-img");
+  lbImg.alt=btn.getAttribute("data-cap");
+  lbCap.textContent=btn.getAttribute("data-cap");
+  if(typeof lb.showModal==="function")lb.showModal();
+});
+lb.addEventListener("click",function(ev){
+  if(ev.target===lb)lb.close();
+});
+</script>
+</body>
+</html>
