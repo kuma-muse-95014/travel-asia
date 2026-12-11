@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>A Century of Modern Art: Monet to Matisse — Exhibition Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700;8..60,900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f5f4; --surface:#ffffff; --surface2:#e9edeb; --ink:#18211d; --muted:#5c6a63;
+  --line:#d5dcd8; --red:#c0392b; --blue:#2148a0; --ochre:#b97f16; --green:#2e6b57;
+  --badge-bg:#e7f0ea; --warn-bg:#fdf3e3; --warn-ink:#7a5410; --chip-bg:#ffffff;
+  --shadow:0 1px 3px rgba(20,30,25,.08);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#111514; --surface:#1a201d; --surface2:#232a27; --ink:#e8edea; --muted:#a3b0a8;
+    --line:#323c37; --red:#e06a5a; --blue:#7d9be0; --ochre:#d9a94e; --green:#6fb598;
+    --badge-bg:#22362c; --warn-bg:#38300f; --warn-ink:#e8c97a; --chip-bg:#1a201d;
+    --shadow:0 1px 3px rgba(0,0,0,.4);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+  line-height:1.65;font-size:16.5px;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+h1,h2,h3,.serif{font-family:"Source Serif 4",Georgia,serif}
+a{color:var(--blue)}
+button,input{font:inherit}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+
+/* ---------- hero ---------- */
+.hero{padding:44px 0 8px}
+.hero-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:36px;align-items:center}
+.hero .kicker{color:var(--red);font-weight:700;letter-spacing:.14em;font-size:.82rem;margin:0 0 10px;text-transform:uppercase}
+.hero h1{font-size:clamp(2rem,5.4vw,3.4rem);line-height:1.15;margin:0 0 14px;font-weight:900}
+.hero .sub{color:var(--muted);margin:0 0 22px;font-size:1.02rem}
+.facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin:0 0 6px;padding:0;list-style:none}
+.facts li{font-size:.95rem}
+.facts b{display:block;font-size:1.3rem;line-height:1.3;font-family:"Source Serif 4",Georgia,serif}
+.facts span{color:var(--muted)}
+.art-panel{position:relative;height:300px;border:1px solid var(--line);background:var(--surface);overflow:hidden;box-shadow:var(--shadow)}
+.art-panel i{position:absolute;display:block}
+.ap-sun{width:150px;height:150px;border-radius:50%;background:var(--ochre);opacity:.85;top:-40px;right:34px}
+.ap-pond{width:230px;height:230px;border-radius:50%;background:var(--green);opacity:.5;bottom:-110px;left:-40px}
+.ap-red{width:96px;height:150px;background:var(--red);opacity:.88;bottom:0;right:0}
+.ap-blue{width:150px;height:64px;background:var(--blue);opacity:.85;top:56px;left:0}
+.ap-line{width:6px;height:190px;background:var(--ink);opacity:.75;top:0;left:44%}
+.ap-line2{width:64%;height:6px;background:var(--ink);opacity:.75;bottom:64px;left:0}
+.ap-ring{width:110px;height:110px;border-radius:50%;border:14px solid var(--blue);opacity:.55;bottom:34px;left:34%}
+.note{margin:26px 0 0;background:var(--warn-bg);color:var(--warn-ink);border-radius:10px;padding:14px 18px;font-size:.93rem}
+.note b{font-weight:700}
+
+/* ---------- sections overview ---------- */
+section{margin:52px 0}
+.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:22px}
+.sec-head h2{margin:0;font-size:1.55rem}
+.sec-head p{margin:0;color:var(--muted);font-size:.92rem}
+.zones{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.zone{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px;box-shadow:var(--shadow)}
+.zone .no{font-family:"Source Serif 4",Georgia,serif;color:var(--red);font-weight:900;font-size:.95rem;letter-spacing:.1em}
+.zone h3{margin:4px 0 8px;font-size:1.2rem}
+.zone p{margin:0 0 10px;color:var(--muted);font-size:.93rem}
+.zone ul{margin:0;padding-left:1.15em;font-size:.95rem}
+.zone .pending{color:var(--muted);font-size:.88rem;margin-top:10px}
+
+/* ---------- controls ---------- */
+.controls{position:sticky;top:0;z-index:20;background:var(--bg);padding:14px 0 12px;border-bottom:1px solid var(--line)}
+.controls .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.search{flex:1 1 220px;min-height:44px;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink)}
+.chip{min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--chip-bg);color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.count{color:var(--muted);font-size:.92rem;margin:10px 2px 0}
+
+/* ---------- artist list ---------- */
+.artist{display:grid;grid-template-columns:118px 1fr;gap:8px 28px;padding:30px 0;border-bottom:1px solid var(--line)}
+.artist .rail{text-align:right}
+.artist .num{font-family:"Source Serif 4",Georgia,serif;font-size:1.5rem;font-weight:900;color:var(--red);line-height:1.2}
+.artist .years{color:var(--muted);font-size:.9rem;white-space:nowrap}
+.artist h3{margin:0;font-size:1.42rem;line-height:1.35}
+.artist .intro{margin:8px 0 16px;max-width:44em}
+.works{display:grid;gap:12px}
+.work{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;grid-template-columns:236px 1fr;gap:6px 24px;box-shadow:var(--shadow)}
+.work figure{margin:0}
+.work .thumb{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--surface2);cursor:zoom-in;overflow:hidden}
+.work .thumb img{display:block;width:100%;height:auto;max-height:330px;object-fit:contain}
+.work .thumb:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.work .wyear{font-family:"Source Serif 4",Georgia,serif;font-weight:900;font-size:1.05rem;color:var(--blue);line-height:1.45;margin-bottom:2px}
+.work h4{margin:0;font-size:1.08rem;line-height:1.45;font-style:italic}
+.work .meta{color:var(--muted);font-size:.9rem;margin:2px 0 6px}
+.work p{margin:0;font-size:.96rem;max-width:46em}
+.work p.detail{margin-top:10px;color:var(--ink)}
+body.brief .work p.detail{display:none}
+.badge{display:inline-block;font-size:.76rem;font-weight:700;font-style:normal;border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:2px;white-space:nowrap;background:var(--badge-bg);color:var(--green)}
+.empty{display:none;text-align:center;color:var(--muted);padding:48px 0}
+
+/* ---------- lightbox ---------- */
+#lightbox{border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);padding:18px;max-width:min(92vw,880px);box-shadow:0 18px 60px rgba(0,0,0,.35)}
+#lightbox::backdrop{background:rgba(10,14,12,.72)}
+#lightbox figure{margin:0}
+#lightbox img{display:block;max-width:100%;max-height:76vh;width:auto;height:auto;margin:0 auto;object-fit:contain}
+#lightbox figcaption{text-align:center;color:var(--muted);font-size:.95rem;margin-top:12px}
+#lightbox form{margin:0;text-align:right}
+.lb-close{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-size:1.25rem;line-height:1;cursor:pointer;margin-bottom:8px}
+
+/* ---------- caveats & sources ---------- */
+.caveats{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px 24px;box-shadow:var(--shadow)}
+.caveats ul{margin:0;padding-left:1.2em}
+.caveats li{margin:8px 0}
+.sources{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.sources li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.sources .site{font-weight:700}
+.sources .desc{color:var(--muted);font-size:.92rem;display:block}
+.sources a{word-break:break-all;font-size:.9rem}
+footer{color:var(--muted);font-size:.9rem;padding:10px 0 56px}
+
+@media (max-width:720px){
+  .hero{padding-top:30px}
+  .hero-grid{grid-template-columns:1fr;gap:22px}
+  .art-panel{height:190px}
+  .artist{grid-template-columns:1fr;gap:2px}
+  .artist .rail{text-align:left;display:flex;gap:12px;align-items:baseline}
+  .work{grid-template-columns:1fr;gap:12px;padding:16px}
+  .work figure{max-width:340px}
+  .work .thumb img{max-height:400px}
+}
+@media print{
+  .controls{display:none}
+  body{background:#fff;color:#000}
+  .work,.zone,.caveats,.sources li{box-shadow:none}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <header class="hero">
+    <div class="hero-grid">
+      <div>
+        <p class="kicker">Fubon Art Museum · Treasures from the Toledo Museum of Art II</p>
+        <h1>A Century of Modern Art:<br>Monet to Matisse</h1>
+        <p class="sub">Original works from the Toledo Museum of Art in Ohio, USA, travel to Taipei while the museum is closed for renovation — a rare chance to see them. This guide lists all 53 artists in order of <strong>birth year</strong>, with each artist's exhibited works introduced in order of <strong>the year they were painted</strong>.</p>
+        <ul class="facts">
+          <li><b>Dec 12, 2026 – Apr 13, 2027</b><span>Exhibition dates</span></li>
+          <li><b>53 artists · 57 works</b><span>On view</span></li>
+          <li><b>11:00–18:00</b><span>Last entry / ticket sales 17:30</span></li>
+          <li><b>NT$500</b><span>Full-price ticket; presale NT$400 until Dec 11, 2026</span></li>
+        </ul>
+        <p class="sub" style="margin-top:14px">Venue: 1F Waterscape Gallery, Fubon Art Museum, No. 79 Songgao Road, Xinyi District, Taipei. Organized by the Fubon Art Museum, Mediasphere Communications, and the Toledo Museum of Art, with support from Taipei City's Department of Cultural Affairs.</p>
+      </div>
+      <div class="art-panel" aria-hidden="true">
+        <i class="ap-pond"></i><i class="ap-sun"></i><i class="ap-blue"></i>
+        <i class="ap-red"></i><i class="ap-ring"></i><i class="ap-line"></i><i class="ap-line2"></i>
+      </div>
+    </div>
+    <p class="note"><b>A note on the checklist:</b> the Fubon Art Museum's website names only 10 representative artists, not the full list. The 53 artists and 57 works below were reconstructed from the official label booklet published for the same touring exhibition at the Art Gallery of South Australia (Adelaide, 2026), counting only works credited to the Toledo Museum of Art — and the totals match the official figures exactly. Each work comes with an image (tap to enlarge); images are drawn from Toledo Museum of Art collection records and public art databases, a few photographed in the gallery with frames visible, so colors may differ slightly from the originals. Every work also has a detailed note on what to look for — its imagery, technique, and points of interest — drawn mainly from the Adelaide label booklet's official commentary; for the few works the booklet does not discuss, the notes follow the painting itself and its art-historical context. Research date: December 11, 2026, the day before opening.</p>
+  </header>
+
+  <section aria-labelledby="zones-h">
+    <div class="sec-head"><h2 id="zones-h">The Five Sections</h2><p>Only works explicitly named in Taiwanese media coverage are listed; other placements await confirmation after opening</p></div>
+    <div class="zones">
+      <article class="zone">
+        <div class="no">SECTION 01</div><h3>Portraying Modern Life</h3>
+        <p>Impressionism takes the lead: 19th-century artists challenged academic tradition and, with the arrival of paint in tubes, left the studio to paint outdoors, capturing light and contemporary life in free, loose brushwork.</p>
+        <ul>
+          <li>Manet, <i>Antonin Proust</i> (1880)</li>
+          <li>Morisot, <i>In the Garden at Maurecourt</i> (1884)</li>
+          <li>Chase, <i>The Open Air Breakfast</i> (c. 1888) and <i>Near the Beach, Shinnecock</i> (c. 1895)</li>
+          <li>Renoir, <i>Road at Wargemont</i> (1879) and <i>The Green Jardinière</i> (1882)</li>
+        </ul>
+        <p class="pending">The section's remaining works were not named in Taiwanese media coverage.</p>
+      </article>
+      <article class="zone">
+        <div class="no">SECTION 02</div><h3>New Perspectives on the World</h3>
+        <p>Post-Impressionism: seeing the world with new eyes.</p>
+        <ul>
+          <li>Monet, <i>Water Lilies</i> (c. 1922)</li>
+          <li>Van Gogh, <i>Wheat Fields with Reaper, Auvers</i> (1890)</li>
+          <li>Works by Cézanne and Gauguin also belong here (the media named the artists but not the individual works; by the checklist these are presumably Cézanne's 1888 canvas and Gauguin's 1891 canvas — to be confirmed)</li>
+        </ul>
+      </article>
+      <article class="zone">
+        <div class="no">SECTION 03</div><h3>New Images of the Figure</h3>
+        <p>From Cubism and Fauvism to many other approaches, artists no longer felt bound by realistic depiction and explored the human figure from their own points of view.</p>
+        <ul>
+          <li>Picasso, <i>Woman in a Black Hat</i> (1909)</li>
+          <li>Matisse, <i>Dancer Resting</i> (1940)</li>
+        </ul>
+        <p class="pending">The section's remaining works were not named in Taiwanese media coverage.</p>
+      </article>
+      <article class="zone">
+        <div class="no">SECTION 04</div><h3>Reconstructing the Everyday</h3>
+        <p>Familiar elements of daily life — still lifes among them — open onto the subconscious and the inner world, moving from representation toward a drifting abstraction.</p>
+        <ul>
+          <li>Pissarro, <i>Still Life</i> (1867)</li>
+          <li>Braque, <i>Still Life with Fish</i> (1941)</li>
+        </ul>
+        <p class="pending">The still lifes by Morandi and Dubourg very likely belong here, but Taiwanese sources do not say so explicitly — to be confirmed.</p>
+      </article>
+      <article class="zone">
+        <div class="no">SECTION 05</div><h3>Converging Abstraction</h3>
+        <p>In two parts: European artists who fled Nazism and fascism for the United States (New York above all), and works from the 1950s to the 1970s — abstraction as an act of painting, and as color itself.</p>
+        <ul>
+          <li>Mondrian, <i>Composition with Red, Blue, Yellow, Black, and Grey</i> (1922)</li>
+        </ul>
+        <p class="pending">The section's remaining works were not individually named in Taiwanese media coverage.</p>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="artists-h">
+    <div class="sec-head"><h2 id="artists-h">Artists and Works</h2><p>Ordered by the artist's birth year; works by year painted, with images (tap to enlarge) and detailed notes — switch to brief mode for a quick scan</p></div>
+    <div class="controls">
+      <div class="row" role="group" aria-label="Filter artists">
+        <input class="search" id="q" type="search" placeholder="Search artists, works, or movements…" aria-label="Search artists, works, or movements">
+        <button class="chip cohort" data-cohort="all" aria-pressed="true">All eras</button>
+        <button class="chip cohort" data-cohort="a" aria-pressed="false">Born 1814–1849</button>
+        <button class="chip cohort" data-cohort="b" aria-pressed="false">Born 1850–1889</button>
+        <button class="chip cohort" data-cohort="c" aria-pressed="false">Born 1890–1928</button>
+        <button class="chip" id="highlightOnly" aria-pressed="false">Highlights only</button>
+        <button class="chip" id="detailToggle" aria-pressed="true">Detailed notes</button>
+      </div>
+      <p class="count" id="count" aria-live="polite"></p>
+    </div>
+    <div id="list"></div>
+    <p class="empty" id="empty">No artists match — try another keyword.</p>
+  </section>
+
+  <section aria-labelledby="caveats-h">
+    <div class="sec-head"><h2 id="caveats-h">Good to Know</h2><p>What could not be verified, and works easily confused with others — stated plainly</p></div>
+    <div class="caveats">
+      <ul>
+        <li><b>Where the checklist comes from:</b> the Fubon Art Museum's site lists only 10 representative artists. The full 53-artist / 57-work list was reconstructed from the Art Gallery of South Australia's official label booklet for the same touring show, counting only works credited to the Toledo Museum of Art and excluding the Adelaide museum's own additions. The Taipei showing should match the touring checklist, but a small number of loan changes cannot be ruled out — check against the works on the wall after opening.</li>
+        <li><b>Section placements:</b> Taiwanese media named the section for only about 15 works; the rest are not stated, and this guide does not guess. The Adelaide booklet uses its own thematic groupings (landscape / figures and faces / still life / abstraction), which do not correspond to Taipei's five sections. The English section titles above are translations of the published Chinese titles.</li>
+        <li><b>Disputed dates:</b> Degas's <i>Victoria Dubourg</i> is dated c. 1868–69 in the label booklet but c. 1866 in the Toledo Museum's online collection records. Henri's <i>Cathedral Woods, Monhegan Island</i> is 1911 per the booklet; some social-media posts wrongly give 1915. Dates marked "c." are approximate to begin with.</li>
+        <li><b>Not in this exhibition — don't be misled:</b> Breton's <i>Song of the Lark</i> (1884, Art Institute of Chicago); van Gogh's <i>Houses at Auvers</i> (1890) and <i>Wheatfield with Sheaves</i> (1888) — van Gogh has just one work here; Henri Fantin-Latour is not an exhibiting artist, appearing only in label text as Dubourg's husband; Frankenthaler's <i>Madame Butterfly</i> (2000 woodcut) belongs to the Art Gallery of South Australia and is not in Taipei.</li>
+        <li>The UDN 500times report was available only as a search-index summary, and its section details are taken from that summary; the Central News Agency's opening report (Dec 10, 2026) cross-confirms the five section names and the highlight works.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="sources-h">
+    <div class="sec-head"><h2 id="sources-h">Sources</h2><p>Exhibition information, checklist reconstruction, and cross-checks</p></div>
+    <ul class="sources">
+      <li><span class="site">Fubon Art Museum — official exhibition page</span><span class="desc">Dates, venue, 57 works / 53 artists, opening hours, ticket prices (checked Dec 11, 2026)</span><a href="https://www.fubonartmuseum.org/ExhibitionDetail?PKNO=X008CJZR">https://www.fubonartmuseum.org/ExhibitionDetail?PKNO=X008CJZR</a></li>
+      <li><span class="site">Central News Agency — opening report (Dec 10, 2026)</span><span class="desc">The five highlight works, the five sections, exhibition details</span><a href="https://www.cna.com.tw/business/chinese/452561">https://www.cna.com.tw/business/chinese/452561</a></li>
+      <li><span class="site">UDN 500times, by Chen Yi-hui (Dec 9, 2026)</span><span class="desc">Section-by-section highlight works; curator Erin (search-index summary only)</span><a href="https://500times.udn.com/wtimes/amp/story/12672/9930303">https://500times.udn.com/wtimes/amp/story/12672/9930303</a></li>
+      <li><span class="site">Bella magazine report</span><span class="desc">Captions for Morandi's still life and Renoir's <i>The Green Jardinière</i>; ticket prices</span><a href="https://www.bella.tw/articles/movies&amp;culture/61603/monet-to-matisse-toledo-museum-exhibition-taipei-2026">https://www.bella.tw/articles/movies&amp;culture/61603/monet-to-matisse-toledo-museum-exhibition-taipei-2026</a></li>
+      <li><span class="site">Art Gallery of South Australia — official label booklet (<i>Monet to Matisse: Defying Tradition</i>)</span><span class="desc">The core source for all 57 works' original titles, dates, media, and artists' life dates; the detailed note for each work is also drawn mainly from this booklet's official commentary</span><a href="https://agsa-prod.s3.amazonaws.com/media/dd/files/A4_label_Booklet_MtM.f7561c3.pdf">https://agsa-prod.s3.amazonaws.com/media/dd/files/A4_label_Booklet_MtM.f7561c3.pdf</a></li>
+      <li><span class="site">Auckland Art Gallery — exhibition page</span><span class="desc">Confirmation that the same touring show comprises 57 works by 53 artists</span><a href="https://www.aucklandartgallery.com/visit/exhibitions/a-century-of-modern-art">https://www.aucklandartgallery.com/visit/exhibitions/a-century-of-modern-art</a></li>
+      <li><span class="site">NZ Arts Review — Auckland review (Jun 15, 2025)</span><span class="desc">Cross-checks for the Renoir, Whistler, Braque, Frankenthaler, and Beckmann works</span><a href="https://nzartsreview.org/2025/06/15/rarely-seen-american-and-european-art-at-the-auckland-art-gallery/">https://nzartsreview.org/2025/06/15/rarely-seen-american-and-european-art-at-the-auckland-art-gallery/</a></li>
+    </ul>
+  </section>
+
+  <footer>Prepared as pre-opening research (December 11, 2026). Artist introductions and work notes combine the label booklet's texts with general art-historical knowledge; work images come from Toledo Museum of Art collection records and public art databases, for exhibition-guide reference only. For final section placements and any loan changes, the Fubon Art Museum's on-site labels after opening are authoritative.</footer>
+</main>
+
+<dialog id="lightbox" aria-label="Enlarged view of artwork">
+  <form method="dialog"><button class="lb-close" aria-label="Close enlarged image">×</button></form>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+</dialog>
+
+<script>
+var ARTISTS = [
+{en:"Jean-François Millet",b:1814,d:1875,intro:"French painter, a leading figure of the Barbizon school and a pioneer of Realism. He made peasant labor his subject, elevating ordinary workers into protagonists of painting and influencing the modernism that followed.",works:[
+{t:"The Quarriers",y:"1846–47",m:"Oil on canvas",p:"An early work showing quarrymen at labor, evidence of Millet's lifelong attention to working people.",d:"Millet led French Realism and the Barbizon school, painting peasants and laborers all his life. In this early canvas, quarrymen strain together to pry open a boulder: their bodies bend and twist under the weight, their faces only roughly indicated — because they stand not for any individual, but for all anonymous laborers.\n\nThe label booklet draws out the painting's question: these men are clearing land to make way for a railway, and Millet asks viewers to consider who bears the cost of “progress.” Look at the angles of the figures' postures — that is where the weight of the labor sits."}]},
+{en:"Jules Breton",b:1827,d:1906,intro:"French Realist painter known for rural and peasant life; his famous work is Song of the Lark (1884).",works:[
+{t:"The Shepherd's Star",y:"1887",m:"Oil on canvas",p:"A pastoral scene of a shepherdess under a starry dusk. Note: this is the work in the exhibition — not Song of the Lark (1884, Art Institute of Chicago), despite some social-media posts.",d:"Breton was also a Realist, but unlike Millet's roughness, his peasants are romanticized and idealized: the woman here is tall and dignified in bearing, almost a monumental heroine rather than a tired laborer of real life.\n\nThe bright star behind her shoulder is Capella in the constellation Auriga — its Latin name means “little she-goat,” hence the “shepherd's star” — the sixth-brightest star in the night sky. Breton was beloved of American collectors in his lifetime, and many of his works are in the United States today; First Lady Eleanor Roosevelt called his Song of the Lark “America's favorite work of art.” But the painting in this exhibition is The Shepherd's Star, not that one."}]},
+{en:"Camille Pissarro",b:1830,d:1903,intro:"A central figure of French Impressionism, born on the Danish island of St. Thomas; the only painter to take part in all eight Impressionist exhibitions (1874–1886), and influenced by Neo-Impressionism late in life. Two works in this exhibition.",works:[
+{t:"Still Life",y:"1867",m:"Oil on canvas",p:"The first of Pissarro's 22 still lifes. In his words, “don't trouble yourself about finding something new — the truly new is not in the subject itself, but in how you express it”: a lesson in how a traditional still life can be reinvented.",d:"This is the first of Pissarro's 22 still lifes, and the earliest work in the still-life section. The subject is entirely traditional — ham in an earthenware bowl, apples, bread, hanging cutlery, red wine in a glass jug — but the painting of it is anything but: he piled paint directly onto the canvas with a palette knife and left it un-smoothed, building an almost sculptural, heavy texture.\n\nIn other words, the real subject is not the food but the paint itself and the act of painting. Nineteenth-century experiments with the physicality of paint like this one were a prelude to 20th-century abstraction. In the gallery, try viewing the surface at an angle to see its ridges."},
+{t:"Peasants Resting",y:"1881",m:"Oil on canvas, painted at Pontoise, France",p:"Two peasant women and a child rest beside a shaded path as a fourth figure approaches in the distance — Realism's concern for laborers joined with Impressionist harmony of light and color.",d:"From 1879 Pissarro painted many outdoor figures: woodcutters, washerwomen, peasants. Here two peasant women and a child rest at the edge of a shaded path, dappled light falling across them, while a fourth figure walks toward them in the distance, balancing the composition.\n\nEarly on, Pissarro was influenced by the Realist master Courbet and cared about laborers' fatigue and unadorned postures; at the same time he caught fleeting light and color with an Impressionist eye. Realist sympathy plus Impressionist light — that double character is this painting. He was also the only artist to show in all eight Impressionist exhibitions (1874–1886)."}]},
+{en:"Édouard Manet",b:1832,d:1883,intro:"French painter and the pivotal figure between Realism and Impressionism; Le Déjeuner sur l'herbe (1863) and Olympia (1865) challenged academic tradition, and he is regarded as one of the fathers of modern painting.",works:[
+{t:"Antonin Proust",y:"1880",m:"Oil on canvas",p:"A three-quarter-length portrait of his close friend Antonin Proust, politician and journalist (Minister of Fine Arts, 1881–82). The bold, free brushwork was strikingly avant-garde for its time, and the canvas was reworked repeatedly — around the hat, for instance — to balance casualness with dignity.",d:"Manet was neither Realist nor Impressionist but the point where the two converge; Le Déjeuner sur l'herbe and Olympia are seen as harbingers of Impressionism's peak. This portrait shows his close friend Proust — politician, journalist, and Minister of Fine Arts in 1881–82.\n\nManet used the centuries-old three-quarter-length pose and a grave expression befitting the sitter's station, yet the brushwork is bold and casual, with an improvised feel. That “casualness” was in fact achieved through repeated revisions, most visibly around the hat — look closely and you can find the traces of his reworking."}]},
+{en:"James Abbott McNeill Whistler",b:1834,d:1903,intro:"American-born painter active in London and Paris; a leading figure of Aestheticism and Tonalism who championed “art for art's sake,” liked to name paintings with musical terms, and heralded abstract painting.",works:[
+{t:"Crepuscule in Opal, Trouville",y:"1865",m:"Oil on canvas, painted at Trouville, France",p:"Dusk on the Trouville coast: crepuscule is French for twilight, and Whistler describes the color as opal — soft greys shot through with glints of blue, pink, violet, and orange, in a minimal composition of shoreline, horizon, and cloud shapes, inspired by the asymmetry and flatness of Japanese ukiyo-e prints.",d:"Whistler's painting was considered radically abstract in its day. Working between London and Paris, he was deeply influenced by Japanese ukiyo-e: asymmetrical composition, flatness, and aerial perspective all entered his canvases.\n\nThis Trouville coast is reduced almost to shoreline, horizon, and cloud shapes. Crepuscule in the title is French for “twilight,” and he likened the color to opal — within soft greys, fine glints of blue, violet, orange, and pink. Whistler pursued “harmony”: color just sufficient to describe sea and sky, and not a note more."}]},
+{en:"Edgar Degas",b:1834,d:1917,intro:"A major figure of French Impressionism, known for dancers, bathers, and portraits; his compositions were influenced by Japanese prints.",works:[
+{t:"Victoria Dubourg",y:"c. 1868–69",m:"Oil on canvas",p:"His close friend and fellow painter Victoria Dubourg (1840–1926), leaning forward and meeting the viewer's gaze; the vase of flowers on the dressing table beside her hints at her identity as a still-life painter. She later married the French painter Henri Fantin-Latour. Dating note: the label booklet gives c. 1868–69, the Toledo Museum's online records c. 1866 — both datings stand.",d:"Degas paints his close friend and fellow artist Victoria Dubourg. She leans forward, looking straight out at the viewer as if mid-conversation; her dark, plain dress sets off her hands, and the vase of flowers on the dressing table beside her alludes to her work as a painter of floral still lifes.\n\nDubourg was in her twenties at the time and had just received a French government commission to copy an Italian Renaissance painting in the Louvre. The École des Beaux-Arts in Paris did not admit women (it opened to them only in 1897), so she taught herself through private study and copying the masters in the Louvre — where, copying the same painting, she met her future husband, Fantin-Latour. Her own still life is also in this exhibition; the two works reward being seen together."}]},
+{en:"Paul Cézanne",b:1839,d:1906,intro:"French Post-Impressionist master, the “father of modern art”; he simplified nature into geometric forms — cylinders, spheres, cones — and opened the way to Cubism.",works:[
+{t:"Avenue at Chantilly",y:"1888",m:"Oil on canvas, painted at Chantilly, France",p:"A blue-roofed house at the end of a tree-lined avenue; the parallel repetitions of trees, fence, and window frames create a tension between deep perspective and flatness — Cézanne's pursuit of structure.",d:"Cézanne exhibited with the Impressionists in the 1870s, then turned in the 1880s to a more analytical way of painting: understanding nature through geometric forms such as cylinders, spheres, and cones. He cared nothing for illusionistic likeness, instead letting the composition unfold on several planes while insisting on the flatness of the canvas.\n\nAt the end of the avenue stands a house with a blue-grey roof. The trees run parallel to the roof's slope, the fence posts at the road's end echo the rectangles of the windows, the blue of the roof reappears in the foreground shadows, and the earth tones of the ground return in the closed shutters. These repetitions make the picture oscillate between receding depth and flat surface — exactly the effect Cézanne wanted."}]},
+{en:"Claude Monet",b:1840,d:1926,intro:"Leader and namesake of French Impressionism, who spent his life chasing light and reflections on water; the late Water Lilies series was a prelude to modern abstraction.",works:[
+{t:"Water Lilies",y:"c. 1922",m:"Oil on canvas",h:1,p:"One of the exhibition's great highlights: a monumental canvas more than two meters high and wide, closely related to the panoramic Water Lilies project at the Musée de l'Orangerie in Paris — Toledo Museum research suggests it may be a study for one panel of the Orangerie's Morning group. There is no clear horizon; water, sky, and reflected plants merge, and layered strokes and colors make you feel you are standing at the pond in Monet's Giverny garden. The true subject is the reflection on the water.",d:"Standing before this canvas, over two meters tall, it is easy to feel swallowed by the picture. Monet painted the water-lily pond in his own garden at Giverny: no horizon, water, plants, and reflected sky fused into a single surface — dizzyingly flat, yet profoundly calm.\n\nWith calligraphic brushwork he suggests natural forms rather than describing them. The palette is dominated by blue, green, and violet, but up close the flowers are far more complex — different pigments laid side by side on the brush and swirled directly on the canvas, leaving thick dabs of color that fuse only when you step back. According to Toledo Museum research, the work may be connected to the panoramic Water Lilies at the Musée de l'Orangerie in Paris, as a study for the Morning group."}]},
+{en:"Victoria Dubourg",b:1840,d:1926,intro:"French woman painter of flowers and still lifes, known through Degas's portrait of her and through her husband, Fantin-Latour. Because the École des Beaux-Arts admitted no women until 1897, she taught herself through private study and copying the masters in the Louvre.",works:[
+{t:"Still Life with Flowers and Peaches",y:"1874",m:"Oil on canvas",p:"A still life of flowers and peaches showing her delicate command of the genre.",d:"Dubourg excelled at flowers and still lifes, and this 1874 canvas is a fine example: a woven basket heaped with peaches, a few scattered beside it, a bunch of white flowers at right, the dark background making the pink of the fruit and the white of the petals glow.\n\nIt makes an instructive contrast with Pissarro's Still Life of the same period in this show: Pissarro piled on paint with a knife to challenge tradition, while Dubourg carried forward the meticulous Dutch still-life tradition, attentive to texture and light — the downy skin of the peaches, the weave of the basket, all rendered with care. In an age when women were shut out of the academy, she built this skill by copying the masters."}]},
+{en:"Berthe Morisot",b:1841,d:1895,intro:"A founding member of French Impressionism and the only woman artist in the first Impressionist exhibition of 1874; she painted daily life from a woman's perspective, bringing a different way of seeing to modern painting.",works:[
+{t:"In the Garden at Maurecourt",y:"1884",m:"Oil on canvas",p:"Figures in the garden at Maurecourt, in light brushwork and bright color — the intimate, everyday side of Impressionist outdoor painting.",d:"Morisot was the only woman to exhibit under her own name in the first Impressionist exhibition of 1874. Barred, as a woman, from the national art school, she came from a wealthy family and taught herself through private lessons and copying masters in the Louvre, where she met Manet (whose brother she later married) and Monet.\n\nHer manner resembles that of the male Impressionists — rich color, loose brushwork, painting outdoors — but her subjects differ: she painted the lives of women in her own social circle. Here two girls in hats sit on the grass in the garden at Maurecourt, one turning to look at the viewer, the brushwork so light the lawn seems to flow like green water."}]},
+{en:"Pierre-Auguste Renoir",b:1841,d:1919,intro:"A leading French Impressionist, known for joyful, light-filled figures and landscapes; late in life he turned toward classical form. Two works in this exhibition.",works:[
+{t:"Road at Wargemont",y:"1879",m:"Oil on canvas",p:"A transitional work: Renoir, starting from Impressionism, begins to sense its limits and try a new language, foreshadowing Post-Impressionism.",d:"Renoir was a founding Impressionist, showing with Monet in the famous 1874 exhibition at the photographer Nadar's studio. He is known for jewel-bright color and for laying paint over still-wet layers so colors blend subtly, creating a soft-focus atmosphere.\n\nThis painting of a gentle slope and winding path is thinly scraped and dragged across the surface, with an improvised feel — as if he had decided on the spot to preserve this landscape before the storm clouds came down. The picture has a quiet sense of flow."},
+{t:"The Green Jardinière",y:"1882",m:"Oil on canvas",p:"An interior figure painting named for the green plant pot (jardinière); the model is the artist's wife, Aline Charigot.",d:"The woman sits in profile in an off-the-shoulder white dress, gazing toward the plant in the large green jardinière at right — the “green jardinière” of the title is the protagonist of the picture's right half, holding its own against the figure. The model is Renoir's wife, Aline Charigot, whom he painted many times around their marriage in 1882.\n\nIn the early 1880s Renoir was in transition, growing uneasy with Impressionist looseness and trying for more solid form; the figure's contours here are firmer than in his 1870s work, while the background remains loose Impressionist brushwork — old and new languages coexisting in one canvas."}]},
+{en:"Paul Gauguin",b:1848,d:1903,intro:"French Post-Impressionist, a pioneer of Synthetism and Symbolism; in 1891 he traveled to Tahiti in search of primitive purity, influencing Fauvism and modernism. (His interactions with Pacific Islanders were exploitative, as the label booklet states plainly.)",works:[
+{t:"Street in Tahiti",y:"1891",m:"Oil on canvas, painted in Tahiti, French Polynesia",p:"One of the first works after his arrival in Tahiti: a street scene simplified into bold curves and electric greens, violets, pinks, blues, and yellows, with a contemplative, melancholy figure in the foreground who recurs across his work.",d:"Gauguin first traveled to Tahiti in 1891, hoping to find a way of painting free of Western tradition; he was disappointed to find a century of colonization had already eroded the Indigenous culture. His Tahitian works are not truthful records of Tahiti but fantasies of a time “before Western influence arrived”; the label booklet states plainly that his dealings with Pacific Islanders were often exploitative, even abusive.\n\nThis is one of his earliest works after arriving: bold curved outlines, simplified forms, greens, violets, pinks, blues, and yellows set side by side like electric light. The pensive, melancholy figure in the foreground recurs throughout his work, casting a shadow over the bright street scene."}]},
+{en:"Gustave Caillebotte",b:1848,d:1894,intro:"French Impressionist painter and important patron, known for Paris street scenes and boating subjects.",works:[
+{t:"Regatta at Trouville",y:"1884",m:"Oil on canvas",p:"A sailing regatta off the Normandy resort of Trouville.",d:"The painting feels almost like an uncomposed snapshot: summer villas nestle on the cliffs above the English Channel at Trouville, sailboats dot the sea during the Trouville–Deauville regatta, some boats dispatched in a stroke or two.\n\nSunlight, sea mist, and haze merge sea and sky in the distance; Caillebotte most likely painted it outdoors in late July or early August 1884. He is best known for Paris street scenes and turned to provincial landscapes late in life; born into wealth, he was also a key patron of Impressionism, collecting Monet, Renoir, and Pissarro and later bequeathing the works to France. His manner is more realistic than his Impressionist peers' — perhaps why he had no solo exhibition until a century after his death."}]},
+{en:"William Merritt Chase",b:1849,d:1916,intro:"A leading American Impressionist who helped introduce French Impressionism to the United States and founded a summer art school at Shinnecock, Long Island — a witness to Impressionism's spread from Paris to America. Two works in this exhibition.",works:[
+{t:"The Open Air Breakfast",y:"c. 1888",m:"Oil on canvas",p:"A leisurely open-air breakfast scene.",d:"This is a scene of relaxed luxury, and everyone in it is Chase's family: his wife Alice, wearing a Chinese hat, sits at the table with their baby daughter beside her; across from them his sister Virginia reclines in a hammock against a patterned pillow; his sister Hattie, in a 17th-century Dutch-style cap, holds a battledore (a forerunner of badminton); at left a dog dozes on the grass.\n\nChase deliberately shows off the family's taste: a Japanese screen, assorted hats, textiles, blue-and-white porcelain, potted tropical plants — imported decorative objects everywhere. It is not just a family portrait but a declaration by an American Impressionist of homage to European cultural taste."},
+{t:"Near the Beach, Shinnecock",y:"c. 1895",m:"Oil on canvas",p:"Summer light near the beach at Shinnecock.",d:"In 1891 Chase left Manhattan for the Shinnecock Hills of Long Island. Local people thought the land desolate; he saw its beauty, turning the barren coast into a lively landscape with color and brushwork, and ran a summer art school there.\n\nLoose touches of green, yellow, and brown in the foreground suggest a meadow full of wildflowers, through which an elegantly dressed woman strolls with a child, the white and red of their clothes lighting up the earth tones around them; above, fine clouds cross a deep blue sky. Chase painted many versions of this view, each keeping the improvised feel of a captured moment."}]},
+{en:"George Hitchcock",b:1850,d:1913,intro:"American painter who lived in the Netherlands and is known for flower-field landscapes.",works:[
+{t:"Flower Field near Leiden",y:"c. 1895–1905",m:"Oil on canvas",p:"A flower field near Leiden in the Netherlands.",d:"Hitchcock was an American painter living in the Netherlands who painted almost nothing but Dutch flower fields. Here the foreground is a sheet of yellow tulips, the middle ground bands of violet, pink, and red in sequence, and in the distance farmhouses and a windmill appear and vanish in the mist — the classic horizontal-banded composition of the Dutch bulb fields.\n\nHe paints the fields as near-abstract layers of color: up close they are individual flowers; from a distance only the rhythm of the color bands remains. Reducing landscape to horizontal strata of color like this was a typical exploration for American painters in Europe under Impressionism's influence. The work was given to the Toledo Museum by the artist's widow."}]},
+{en:"Vincent van Gogh",b:1853,d:1890,intro:"Dutch Post-Impressionist master and forerunner of Expressionism, famed for intense color and swirling brushwork; little known in his lifetime, hugely influential after his death.",works:[
+{t:"Wheat Fields with Reaper, Auvers",y:"1890",m:"Oil on canvas",h:1,p:"A focus of the exhibition, painted in the last two months of van Gogh's life at Auvers, outside Paris. Golden wheat fields, a reaper at work, a village and hills in the distance: an apparently peaceful rural scene carrying the artist's deep reflections on nature, labor, and the cycle of life — the reaper motif comes from his 1889 letters to his brother Theo on life and death. The focus is no longer just the field and the reaper, but color and texture themselves. Van Gogh has just this one work in the show.",d:"On May 20, 1890, van Gogh moved to Auvers, a village 27 kilometers north of Paris, and spent the last two months of his life there, dying on July 29. In those two months he painted some 74 works, many of the surrounding wheat fields and the summer harvest.\n\nIn letters to his brother Theo he expressed his satisfaction with the beauty and rural character of the Auvers landscape. For van Gogh, color and texture were the core means of conveying feeling: he used color intuitively, even experimentally, not to describe but to vent emotion. The reaper in the golden wheat also echoes the metaphor of reaping in his 1889 letters — human beings, like wheat, are harvested when ripe."}]},
+{en:"Luther Emerson Van Gorder",b:1857,d:1931,intro:"American Impressionist painter who lived in Paris.",works:[
+{t:"Flower Market, Paris",y:"c. 1895–1905",m:"Oil on canvas",p:"A Paris flower market.",d:"Van Gorder was born in Toledo, studied under Chase in New York, and went to Paris in 1894 — then the center of artistic expression and experiment, drawing crowds of American and Australian artists. He lived in Paris for five years, settled back in Toledo on his return, and donated this painting to the Toledo Museum in 1912.\n\nThe Paris streetscape looks classic today but was brand new then: in the mid-to-late 19th century Paris was rebuilt, streets widened and old houses demolished to create the boulevards and Beaux-Arts buildings we know. His brushwork is Impressionist, but his palette is steadier than his peers' — greyish buildings and sky, lifted only by the pink and pale yellow of the bouquets."}]},
+{en:"Maurice Brazil Prendergast",b:1858,d:1924,intro:"American Post-Impressionist, a member of The Eight, known for scenes of leisure.",works:[
+{t:"The Flying Horses",y:"c. 1902–06",m:"Oil on canvas",p:"A carousel — the “flying horses” — at a fairground.",d:"Brightly colored carousels with well-dressed riders and onlookers were a favorite Prendergast subject. He often sketched at the seaside amusement park at Nahant, near Boston, then turned the sketches into innovative paintings: broad strokes of bright color simplify the scene into plain shapes.\n\nHe deliberately refused traditional perspective and modeling in light and shade — the tricks that manufacture an illusion of depth — emphasizing instead the flatness of the canvas. A new generation of painters at the turn of the century embraced a decorative aesthetic of pattern, surface, and exaggerated color; Prendergast was one of them."}]},
+{en:"Paul Signac",b:1863,d:1935,intro:"French Neo-Impressionist (Pointillist) who co-founded the Pointillist technique with Seurat.",works:[
+{t:"Entrance to the Grand Canal, Venice",y:"1905",m:"Oil on canvas",p:"The entrance to Venice's Grand Canal.",d:"Signac belonged to the Neo-Impressionists, who wanted painting to have a scientific basis: borrowing from optics and color theory, they set small dots of pure color side by side to fuse in the eye at a distance — Pointillism, or Divisionism.\n\nSignac, though, used not small dots but small rectangles of bright, pure color, unexpectedly vivid. From afar, the divided strokes make the surface shimmer, mimicking the heaving water at the mouth of the Grand Canal and the rocking boats before St. Mark's; up close, only abstract bricks of color remain. In the gallery, walk back and forth and try both ways of looking."}]},
+{en:"Robert Henri",b:1865,d:1929,intro:"Leader of the American group The Eight and a figure of urban Realism, who held that art should depict real life.",works:[
+{t:"Cathedral Woods, Monhegan Island",y:"1911",m:"Oil on canvas",p:"The Cathedral Woods on Monhegan Island, Maine. Dating note: the label booklet gives 1911; some social-media posts wrongly give 1915 — the booklet is authoritative.",d:"Henri led The Eight and believed art should depict real life, painting mostly cities and people; this forest on Monhegan Island, Maine, shows his landscape side. Monhegan was a beloved sketching ground for American artists, and this spruce grove takes its name from trunks as straight as cathedral columns.\n\nVertical trunks fill nearly the whole canvas; sunlight spills through gaps in the canopy into golden pools on the ground, in strong contrast with deep green, near-black shadow. Thick paint and direct brushwork carry Henri's characteristic energy — he taught his students to “paint as if living,” and this forest does exactly that."}]},
+{en:"Pierre Bonnard",b:1867,d:1947,intro:"French painter of the Nabis group, known for intimate interiors and vivid color.",works:[
+{t:"The Abduction of Europa",y:"1919",m:"Oil on canvas",p:"The Greek myth of Europa carried off by Zeus.",d:"Bonnard was a founding member of the Nabis, who saw themselves as prophets of modernism, fusing Impressionism, Symbolism, Cloisonnism, and abstraction without a single unified style.\n\nLike the history painters of old, he took his subject from myth: Zeus, enamored of the princess Europa, turned himself into a white bull and carried her across the sea. Bonnard catches a Mediterranean sunset in iridescent blues and oranges, complementary colors sparking and shimmering against each other on the canvas. The color is too gorgeous to be real, lending the myth a dreamlike texture."}]},
+{en:"Édouard Vuillard",b:1868,d:1940,intro:"French painter of the Nabis group, known for decorative interior compositions and pattern.",works:[
+{t:"La Salle Clarac (The Clarac Gallery)",y:"1922",m:"Distemper with oil",p:"The Clarac Gallery — the Greek antiquities gallery — at the Louvre.",d:"This is a painting of people looking at art in a museum: in the Louvre's gallery of Greek and Roman antiquities, display cases are crammed with ancient objects. A Swiss collector commissioned Vuillard to paint four pictures for his home; Vuillard places the viewer inside a room where every surface is filled with detail, the antiquities cases seeming to invite you into the visual feast.\n\nThe figure cropped at the left edge heightens the gallery's crowded, sense-rich claustrophobia; the painting brings Paris into the patron's home, letting two rooms in two cities converse. Vuillard made his name with interiors, early on painting the Paris apartment he shared with his mother and sister — the patterned wallpaper and furniture a portrait of his class's taste."}]},
+{en:"Henri Matisse",b:1869,d:1954,intro:"Leader of French Fauvism and the 20th century's most influential master of color; in old age he turned to paper cut-outs.",works:[
+{t:"Dancer Resting",y:"1940",m:"Oil on canvas",h:1,p:"The model is Lydia Delectorskaya. Vivid color, decorative pattern, and the figure's pose display Matisse's distinctive language, while another figure painting tucked into the upper right makes a “picture within a picture,” as if you had stepped into the studio. Painted before his late turn to cut-outs.",d:"Matisse was Picasso's contemporary, rival, and friend, yet took a completely different path: against Cubism's faceted forms and neutral tones, he emphasized flatness, bold line, and startlingly vivid color — shocking the art world of the day and earning the name “Fauves,” the wild beasts.\n\nThe model is his favorite, Lydia Delectorskaya, sprawled unselfconsciously in a chair, resting. Clues mark this as his studio: the work table at lower right, an unfinished painting on an easel at upper right, a potted plant, patterned wallpaper. Her black-and-white top echoes the decoration behind her; a high slit in her green skirt bares her legs. Matisse builds body and room from clearly bounded, near-flat areas of color, using almost no shadow and abolishing the illusion of volume altogether."}]},
+{en:"Lyonel Feininger",b:1871,d:1956,intro:"American-born Expressionist and Bauhaus figure who made his career in Germany; forced to flee back to the United States in 1936 with the rise of the Nazis.",works:[
+{t:"Baltic, A Recollection",y:"1947",m:"Oil on canvas",p:"A recollection of the Baltic Sea: Cubist spatial organization and prismatic planes, steeped in mystery and wonder.",d:"Feininger grew up in New York until he was 16, then moved to Germany and became a leading figure of German Expressionism and the Bauhaus avant-garde; after the Nazis rose to power he was forced to flee back to America in 1936, settling in New York. This 1947 painting is a “recollection” of the Baltic — in his early German years he often painted its coast.\n\nInfluenced by Cubism at its Paris height, he organizes space in flat planes; yet the picture is also suffused with his own mystery and wonder. As he put it, “what is seen must be transformed and crystallized to become a painting.” The prismatic facets are that crystallization."}]},
+{en:"Piet Mondrian",b:1872,d:1944,intro:"Dutch founder of De Stijl and leading figure of Neoplasticism, pursuing universal harmony through the primary colors and black, white, and grey geometry.",works:[
+{t:"Composition with Red, Blue, Yellow, Black, and Grey",y:"1922",m:"Oil on canvas",h:1,p:"Using only straight lines, right angles, the three primary colors, and the three non-colors black, white, and grey, it builds a balanced, pure visual order from simple geometric lines and color blocks; the black lines stop short of the canvas edge, so the forms hover between advancing and receding. The curator notes that this work and Monet's Water Lilies were born in the same year, yet present utterly different artistic languages — the many directions of modern art.",d:"Mondrian divides the canvas into white squares and colored rectangles of varying sizes, separated by thick black lines. The only elements are geometric shapes; the only colors black, white, grey, and the three primaries. The black lines deliberately stop short of the canvas edge, creating an ambiguous sense of space in which forms seem to hover between coming forward and falling back.\n\nThis is the radical new style he developed in the 1920s — Neoplasticism. He abandoned recognizable subjects to explore the subtle relations among line, form, and color, believing that the clarity and unity born when opposing forces reach balance could benefit society. Painted in the same year, 1922, as Monet's Water Lilies, the two utterly different languages set side by side are the point of this exhibition."}]},
+{en:"Frederick Frary Fursman",b:1874,d:1943,intro:"American Impressionist / American Fauve painter who studied in Paris (Académie Julian, Académie de la Grande Chaumière) and taught at the School of the Art Institute of Chicago; a representative of the generation after the first Impressionists.",works:[
+{t:"In the Garden",y:"1909",m:"Oil on canvas, painted in Chicago, USA",p:"Women taking tea outdoors in a garden, in pure color and loose brushwork true to the Impressionist ideal; shown in his 1909 solo exhibition at the Art Institute of Chicago.",d:"Fursman studied first in Chicago, then at the Académie de la Grande Chaumière and the Académie Julian in Paris. He belonged to the generation after the first Impressionists and inherited many of their ideals.\n\nThe composition is unusual: the heroine has her back to the viewer, wholly absorbed in the tea party and the other figures in the garden; the point is not portraiture but the scene itself, inviting viewers to imagine the relationships among the figures. The inspiration may come from Renoir's famous portraits of women at leisure. The work was shown in his 1909 solo exhibition at the Art Institute of Chicago."}]},
+{en:"Everett Longley Warner",b:1877,d:1963,intro:"American Impressionist painter.",works:[
+{t:"Along the River Front, New York",y:"1912",m:"Oil on canvas",p:"The New York riverfront.",d:"After early success in America, Warner went to Paris, studying at the Académie Julian in 1903 and then painting his way through Italy, Germany, Spain, and the Netherlands. Returning to America in 1909, he joined the Old Lyme art colony in Connecticut — then one of the centers of American Impressionism.\n\nThe composition and framing heighten the viewing experience, drawing the eye to the then still-new Brooklyn Bridge — a symbol of modernity that would become a symbol of New York City itself. Rapid brushwork, impasto building a relief-like surface, richly colored paint: the influence of French Impressionism is unmistakable."}]},
+{en:"Paul Klee",b:1879,d:1940,intro:"Swiss-born German painter and Bauhaus teacher, known for poetic, musical abstraction and a language of signs.",works:[
+{t:"Villas for Marionettes",y:"1922",m:"Oil on wood panel",p:"Villas for marionettes: a composition full of childlike play and fantasy.",d:"Klee was a key figure in two movements — Der Blaue Reiter before the war and the Bauhaus in the 1920s — yet his work resists any single style, taking in Cubism, Fauvism, Orphism, Surrealism, and abstraction. Fascinated by color theory, he ranges in his painting from intense saturation to near-invisibility.\n\nFor all his learning, Klee's work is full of childlike play: between 1916 and 1925 he made some fifty hand puppets (marionettes) for his young son from materials found at home and in the studio. This 1922 Villas for Marionettes may be miniature housing for those puppets."}]},
+{en:"Hans Hofmann",b:1880,d:1966,intro:"German-born pioneer of American Abstract Expressionism and an important teacher, who proposed the “push-pull” theory of pictorial space.",works:[
+{t:"Night Spell",y:"1965",m:"Oil on canvas",p:"Four large blocks of color dominate: two incandescent reds balanced against cool violet and green rectangles, thick impasto alternating with thin washes, evoking neon and car headlights flickering in the darkness of a city night.",d:"Hofmann's blocks of color seem to burst forward out of the picture into the viewer's space. He contrasts thick, sculptural impasto with thin washes, bright colors with a neutral ground, bringing the surface to life; he called this feeling “push and pull” — the capacity of tone and form to create illusions of depth and movement in abstract painting.\n\nFour large rectangles dominate the composition: two incandescent reds balanced by cool violet at left and green below. The colors suggest a city night — neon signs and headlights glowing in the dark — but Hofmann's abstract aesthetic invites viewers to make their own associations."}]},
+{en:"Fernand Léger",b:1881,d:1955,intro:"French Cubist painter whose “Tubism” depicted the modern city and the aesthetics of the machine.",works:[
+{t:"Esquisse pour 'La Ville' (Sketch for 'The City')",y:"1919",m:"Oil on canvas",p:"A sketch for The City.",d:"After serving in the French army in the First World War, Léger devoted himself to stylized, abstract impressions of Paris. Inspired by Cubist fragmentation, he assembled urban elements — scaffolding, chimneys, road signs, advertisements — into a kaleidoscope of modern city life. This is a sketch for the large painting The City, now in the Philadelphia Museum of Art.\n\nSpeaking of the project, he said: “I have composed a picture entirely of pure flat colors… the pure colors of blue, red, and yellow break free of the painting and invade posters, shop windows, roadside signs, and traffic lights. Color is liberated; it is itself a reality.” The bright palette and abstract composition evoke the fractured, dynamic, overstimulating experience of the industrial metropolis."}]},
+{en:"Pablo Picasso",b:1881,d:1973,intro:"Spanish painter, co-founder of Cubism, and the most influential artist of the 20th century.",works:[
+{t:"Woman in a Black Hat",y:"1909",m:"Oil on canvas",h:1,p:"A landmark of Analytical Cubism. The sitter is Picasso's early partner, the artist and model Fernande Olivier (whom he met in 1904); through interlocking multiple viewpoints and geometric forms, the face is taken apart and reassembled, breaking with traditional portraiture — a private love affair become witness to the modern-art revolution.",d:"Around 1908 Picasso rejected realistic representation and, with Braque, developed Analytical Cubism: treating the subject — portrait, still life, or landscape — as a problem to be analyzed, presented as an assemblage of forms and planes as if seen from all sides at once. The palette is restricted to dark tones, and the boundary between figure and background dissolves.\n\nThis painting belongs to a series of paintings and sculptures for which Picasso's partner, the artist Fernande Olivier, was the model. He depicted her in this new vocabulary, continually adjusting it as he explored unfamiliar expressive territory. A private love affair thus became a witness to the modern-art revolution."}]},
+{en:"Georges Braque",b:1882,d:1963,intro:"French co-founder of Cubism with Picasso; in his later years he returned to still life.",works:[
+{t:"Still Life with Fish",y:"1941",m:"Oil on canvas",p:"Set beside Pissarro's Still Life, it shows two faces of the traditional still life: from representation to a drifting abstraction, revealing unexpected possibilities in the things closest to hand.",d:"Braque's earliest work is richly colored with loose brushwork, clearly under Impressionist influence; drawn to Fauvism in 1905, he saw the Cézanne retrospective at the 1907 Salon d'Automne and turned to exploring geometric form, arriving finally at Cubism — whose twin cores are geometry and multiple simultaneous viewpoints. After the First World War his Cubism softened and representational elements reappeared.\n\nThis painting was made during the Second World War, with Paris under occupation. A simple meal of fish and lemon becomes a study in pattern: he flattens the picture's different planes into a single, highly decorative surface of texture and form. The everyday of wartime scarcity is transformed into decorative order."}]},
+{en:"Charles Sheeler",b:1883,d:1965,intro:"A leading figure of American Precisionism, known for industrial landscapes and crisp geometry.",works:[
+{t:"Variations in Red",y:"1949",m:"Oil on canvas",p:"Variations in red.",d:"Sheeler was a leading Precisionist, the American style of sharp outlines and flattened industrial subjects — factories, skyscrapers, trains. He was both photographer and painter.\n\nThis painting may derive from his own photograph; it is one of several depictions of an abandoned mill at Ballardvale, Massachusetts. He transforms the building into simplified geometric forms: gradations of red from coral to orange to burgundy define the brick walls in light and shadow; blue suggests sky or a neighboring river's reflection, and a green rectangle may be moss on the brick. The architectural elements are recognizable, but the title shows he cared more about exploring subtle differences of tone."}]},
+{en:"Max Beckmann",b:1884,d:1950,intro:"German Expressionist known for allegorical figure paintings and triptychs; under the Nazis his work was classed as “degenerate art.”",works:[
+{t:"The Trapeze",y:"1923",m:"Oil on canvas",p:"The trapeze: a circus subject.",d:"Seven acrobats are squeezed in contorted poses into the narrow space of this vertical canvas. Each seems mid-performance, yet the compressed space and closeness to floor and other bodies make any performance impossible. Beckmann's figures have closed eyes, wear masks, and look forlorn, exuding alienation, even loneliness; cartoonishly simplified features and acidic colors deepen the unease.\n\nThe performer hanging upside down at upper left is very likely a hidden self-portrait beneath clown makeup — he is the only one who looks out at the viewer. Beckmann often used circus and cabaret performers to explore the falseness of modern society; the pessimism grew from his traumatic experience as a medical orderly in the First World War."}]},
+{en:"Amedeo Modigliani",b:1884,d:1920,intro:"Italian-born painter of the School of Paris, known for elongated, elegant portraits; he died young.",works:[
+{t:"Paul Guillaume",y:"1915",m:"Oil on wood panel",p:"Portrait of the art dealer Paul Guillaume.",d:"Modigliani paints the art dealer and writer Paul Guillaume at home: simplified forms, restricted color, flattened space. The glass-fronted bookcase and upright piano in the background reveal the sitter's interests — Guillaume championed contemporary European painting and traditional African art, collecting important sculptures and masks.\n\nModigliani reduces his features — brows, eyes, nose, mouth, beard — to the barest essentials. The flat face and dark eyes echo the African masks in Guillaume's collection. In the early 20th century African art was prized by European and American artists, offering a crucial model and inspiration to painters wanting to break with Western tradition — though they often knew, and cared, little about what these objects meant in their own cultures."}]},
+{en:"Robert Delaunay",b:1885,d:1941,intro:"French painter of Orphism (Simultanism), known for color contrasts and circular dynamism.",works:[
+{t:"The City of Paris",y:"c. 1911",m:"Oil on canvas",p:"The City of Paris: the Three Graces, borrowed from a Pompeian fresco, set beside the Eiffel Tower.",d:"Delaunay began painting as Cubism was emerging; after experimenting with it he developed his own version, emphasizing prismatic color — he and his wife Sonia called it “Cubist Orphism.”\n\nThe picture shows Paris's emblem, the Eiffel Tower, with figures whose poses are borrowed from the Roman fresco of the Three Graces excavated at Pompeii. Bringing classicism into 20th-century artistic expression, the painting becomes a hymn to modernity and to everything Parisian — ancient goddesses and a steel tower juxtaposed in fractured color."}]},
+{en:"Josef Albers",b:1888,d:1976,intro:"German-born American painter and Bauhaus teacher who explored color interaction in the Homage to the Square series.",works:[
+{t:"Homage to the Square: White Setting",y:"1959",m:"Oil on Masonite panel, painted in New Haven, Connecticut, USA",p:"One of hundreds of Homage to the Square paintings: three or four nested squares in flat color, each hue's character revealed only in contrast with the others. Albers insisted on working under controlled conditions, applying unmixed paint straight from the tube.",d:"The simplest subject can offer endless opportunities for experiment. This is one of Albers's hundreds of Homage to the Square paintings, all depicting overlapping squares of different colors — three in each, or four as here — in flat color. He chose carefully how each color would interact with the others, believing each hue's unique character can be known only in relation to other hues.\n\nTo keep the series consistent he worked under controlled conditions: the rough side of a Masonite panel coated with at least six layers of white ground, unmixed tube paint applied directly with a palette knife; painting from the inside out to avoid drips was a habit learned from his father, a house painter."}]},
+{en:"Giorgio de Chirico",b:1888,d:1978,intro:"Italian founder of Metaphysical Painting and a forerunner of Surrealism, known for silent piazzas and dreamlike imagery.",works:[
+{t:"Self Portrait",y:"c. 1922",m:"Oil on canvas",p:"Self-portrait.",d:"The Greek-born Italian artist de Chirico studied at the Athens Polytechnic in 1900, moved to Milan in 1909 and began developing a new visual language; in 1911 he went to Paris and mixed with the Cubists and later the Surrealists. In Paris he developed his theory of “metaphysical art”: bold Italian architecture, empty of people, with unsettling juxtapositions of objects suggesting the composition means something beyond its literal subject.\n\nIn this double self-portrait he paints himself both as flesh and blood — boldly looking out of the canvas — and as a marble bust that seems to stare blankly at the living man. Which is the “real” artist? That is precisely the question Metaphysical Painting asks."}]},
+{en:"Stanton Macdonald-Wright",b:1890,d:1973,intro:"American co-founder of Synchromism, which proposed painting by a scale of colors.",works:[
+{t:"Synchromy, Blue-Green",y:"1916",m:"Oil on canvas",p:"Synchromy in blue and green.",d:"In 1913 Macdonald-Wright and Morgan Russell, drawing on Cubism and color theory, pushed the boundaries of abstract painting: abandoning real subjects and recognizable patterns to express ideas through color alone. They called it “Synchromy” — “with color” — one of the earliest abstract movements founded by American artists.\n\nIn 1916, the year of this painting, he said: “I strive to free art from all anecdote and illustration, to purify it, so that the viewer's emotion becomes wholly ‘aesthetic,’ as when listening to music.” The picture is nothing but vivid color, yet the composition is dynamic and absorbing: a cluster of warm reds and oranges at upper left seems to radiate energy into the cool, irregular forms that occupy most of the canvas."}]},
+{en:"Giorgio Morandi",b:1890,d:1964,intro:"Italian painter who spent his life painting still lifes of bottles and vessels in quiet, meditative tones.",works:[
+{t:"Still Life with a Bottle",y:"c. 1951",m:"Oil on canvas, painted in Bologna, Italy",p:"A still life with a bottle, from Morandi's lifelong series of quiet arrangements of vessels.",d:"Morandi was both painter and printmaker, devoted to still lifes — vases, bottles, bowls — rearranged again and again like a fixed troupe of actors. The familiarity and consistency of the objects let him concentrate on the elements of painting: form, color, light, and space. For an arrangement that looks simple, he sometimes spent days adjusting it in the studio to achieve a subtle harmony.\n\nThis painting shows his gift for lending humble subjects timelessness and gravity: the palette is restricted to a narrow range of white, grey, and yellow, with no dark shadows or strong contrasts, giving the objects a presence that presses toward the viewer."}]},
+{en:"Ben Nicholson",b:1894,d:1982,intro:"British abstract painter, a figure of Constructivism and the St Ives school.",works:[
+{t:"Ides of March",y:"1952",m:"Oil on canvas, painted in St Ives, England",p:"The title and date point to the day of Caesar's assassination (March 15, 44 BC); dynamic thrusts and arcs in a restricted range of flesh tones suggest a fragmenting post-Cubist body — the tension between abstraction and representation.",d:"Nicholson is known for reduction: from what he considered his first wholly abstract painting in 1923 to the low-relief Constructivist works of the early 1930s, with little color and much pure white, he pursued the harmonious balance of carefully arranged circles, squares, and rectangles. He believed every aspect of human life is governed by form and color, and that abstraction could become a universal language of understanding — from architecture and typography to industrial design.\n\nHis aesthetic oscillates between geometric purity and subtle hints of the visible world. This late work is exquisitely composed, embodying the tension between abstraction and representation: the title refers to March 15, 44 BC, the day Caesar was assassinated, and its dynamic thrusts and arcs, in a restricted range of flesh tones, suggest a fragmenting post-Cubist body in violent motion."}]},
+{en:"László Moholy-Nagy",b:1895,d:1946,intro:"Hungarian Bauhaus teacher and Constructivist who fused art, technology, and design; after the Nazis came to power he fled to the United States and directed the New Bauhaus in Chicago.",works:[
+{t:"Am2",y:"1925",m:"Oil on canvas, painted in Berlin, Germany",p:"Color, abstraction, and transparency articulate the complex relations among a series of geometric forms — reflecting the Bauhaus ideal of a new world.",d:"Like many artists of his generation, Moholy-Nagy believed society needed a new art that could rebuild and serve a better future. His utopian ideal was to integrate contemporary technology into every aspect of art and design; he declared, “The new world needs Constructivism, because it needs basic elements that do not deceive.” In 1923 he even outsourced the making of a painting to an industrial manufacturer.\n\nIn 1920 he abandoned representation for non-objective abstraction, working across painting, photography, film, sculpture, advertising, product design, and stage design, aiming to unify art, industry, and technology. Am2 belongs to this especially productive period: color, abstraction, and transparency depicting complex geometric relations. After the Nazis took power he was forced to flee Germany, moving to the United States in 1937 to direct the New Bauhaus in Chicago."}]},
+{en:"Yves Tanguy",b:1900,d:1955,intro:"French Surrealist painter known for uncanny biomorphic forms and boundless landscapes. Two works in this exhibition.",works:[
+{t:"Passage of a Smile",y:"1935",m:"Oil on canvas",p:"The passage of a smile.",d:"Tanguy was a committed Surrealist whose work evokes strange, desolate, almost primordial landscapes. These paintings depict no recognizable place or subject, yet their forms, colors, and spatial arrangements suggest a dreamlike world echoing reality. He usually set a low horizon, heightening the tension: on one side the urge to understand the image, on the other the pull of elements that subvert understanding.\n\nThe looming, uncanny forms in Passage of a Smile (1935) and First Stone (1947) embody his distinctive visual language and his continual excavation of the depths of the subconscious. The light falling on his landscapes is forever desolate, cold, and otherworldly, emphasizing that the viewer is being drawn into a space outside ordinary reality."},
+{t:"First Stone (Pierre première)",y:"1947",m:"Oil on canvas",p:"The first stone. Tanguy's two works in this exhibition are confirmed by the overall count of 57.",d:"This is Tanguy's second work in the exhibition, painted in 1947, after he had moved to the United States. Set beside Passage of a Smile of 1935, it shows the consistency of his language over more than a decade: a low horizon, desolate space, unnameable biomorphic forms casting long shadows in cold light.\n\nThe Surrealists believed dreams and the subconscious were the source of creation; Tanguy paints not the content of dreams but their “texture” — forms that feel familiar yet cannot be identified. The title “First Stone” offers no clue either; viewers can only search for order among the forms themselves."}]},
+{en:"Irene Rice Pereira",b:1902,d:1971,intro:"American abstract painter, founder of the Design Laboratory, who championed “truth to materials.”",works:[
+{t:"Projecting Planes",y:"1947",m:"Oil on canvas",p:"Projecting planes: a thin ground on lightweight linen, layers of paint in varying consistencies, a coral vertical rectangle with a granular surface against black linear passages in smooth enamel — geometric aesthetics joined with material experiment.",d:"Pereira studied in New York and traveled in Europe, encountering the aesthetics of Cubism, Constructivism, and the Bauhaus — each using geometric forms and unconventional materials in its own way. Back in New York she developed her own style and founded the Design Laboratory, a school of industrial art whose core principles included “truth to materials”: embracing a medium's natural qualities rather than disguising them.\n\nThis painting displays her geometric aesthetic and her exploration of materials' potential: lightweight woven linen with only a thin coat of commercial primer, letting the weave show through; over it, layers of paint in different consistencies, including a pasty layer dragged horizontally with a palette knife. The coral vertical rectangle at lower right has a pebbly, granular surface, while the black linear passages are smooth enamel — two utterly different textures in one picture."}]},
+{en:"Gertrude Glass Greene",b:1904,d:1956,intro:"A founding member of the American Abstract Artists (AAA) and one of the first American artists to make non-representational relief sculpture, fusing Cubism, Russian Constructivism, and Neoplasticism.",works:[
+{t:"Composition",y:"1940",m:"Oil on wood panel",p:"Composition: pieces of Masonite, plywood, and other woods collaged onto a support, the red edges of grey forms and a single arrow guiding the eye; the shapes recall children's blocks, giving the painting a sculptural, three-dimensional presence.",d:"Greene was a founding member of the American Abstract Artists and from 1935 experimented with abstract relief constructions — hybrid works between painting and sculpture, and she is often considered the first artist to do so. She fused Cubism, Russian Constructivism, and Neoplasticism. The work's three-dimensionality makes viewers engage with it differently from a flat canvas — the experience changes with the viewing angle.\n\nSmall details like the unexpected red edges of the grey forms inject playfulness, and the forms themselves recall children's wooden blocks. She cut pieces of Masonite, plywood, and other woods and glued them to a support; among the hard lines and sharp angles, a single curve anchors the composition. Though she refused representation, she left one readable element: an arrow, guiding the eye around the work."}]},
+{en:"Ralston Crawford",b:1906,d:1978,intro:"Canadian-born American painter of the Precisionist school.",works:[
+{t:"Mountain Bird Maru",y:"1947–49",m:"Oil on canvas",p:"Mountain Bird Maru — the name of a ship.",d:"The title is a ship's name — “Maru” is a common suffix for Japanese merchant vessels. Crawford was a Precisionist painter adept at reducing industrial and mechanical subjects to sharp geometric forms; here he dismantles a ship into large planes of blue-green, yellow, orange, and grey, leaving only letter fragments such as “RU” and lines suggesting the hull's structure, so viewers piece together the image of a ship from abstract forms.\n\nIn the late 1940s Crawford's style shifted from Precisionism's clear depiction toward more abstract construction, and this 1947–49 work is an example of the transition: the subject is still there, but it has been supplanted by relations of color and form."}]},
+{en:"Ilya Bolotowsky",b:1907,d:1981,intro:"Russian-born American abstract painter, an early member of the American Abstract Artists.",works:[
+{t:"Untitled",y:"1936–37",m:"Oil on canvas",p:"Untitled.",d:"Bolotowsky was a Russian-born American abstract painter and early member of the American Abstract Artists, deeply influenced by Mondrian's Neoplasticism — but this Untitled of 1936–37 takes another path: irregular faceted forms overlap one another, grey, brown, white, and deep blue interweaving, with a single small patch of red at the edge.\n\nAmerican abstract artists of the 1930s were finding their own language between the European avant-garde and local realities. This painting's forms carry a Cubist sense of fragmentation yet have wholly shed any recognizable subject — abstraction no longer needs an excuse; the pushing and balancing of forms is itself the content."}]},
+{en:"Morris Louis",b:1912,d:1962,intro:"A leading figure of American Colour Field painting, known for the “stain” technique and the Veils series; after his death, his estate named the paintings with Hebrew letters.",works:[
+{t:"Dalet Tet",y:"1959",m:"Acrylic resin (Magna) on canvas",p:"From the Veils series: unprimed canvas lets the paint soak in like dye. The title comes from the Hebrew letters dalet (the fourth) and tet (the ninth).",d:"Louis was an early practitioner of Colour Field painting: broad fields of flat color sweep across the canvas, creating an illusion of extreme flatness. Colour Field painting is a branch of Abstract Expressionism that raises color above every other element.\n\nHe used a relatively new synthetic polymer paint, thinned to a low viscosity so it would flow across the canvas; the unprimed canvas let the paint soak into the fabric like dye rather than sit on the surface. He painted in thematic series and never titled his works; after his death he left more than four hundred untitled paintings, and his estate named the Veils series with Hebrew letters — this one's dalet and tet are the fourth and ninth letters."}]},
+{en:"Ad Reinhardt",b:1913,d:1967,intro:"American Abstract Expressionist painter who moved toward Minimalism and monochrome painting.",works:[
+{t:"Number 1, 1951",y:"1951",m:"Oil on canvas",p:"Number 1 of 1951.",d:"Reinhardt began as an Abstract Expressionist and in the 1950s moved gradually toward Minimalism and near-monochrome painting. This 1951 work already approaches his later famous “black paintings”: at first glance a field of black; gaze longer, and grid-like blocks of subtly differing darkness slowly emerge.\n\nHe believed painting should exclude everything external — imagery, the clamor of color, the performance of brushwork — leaving only painting itself. This almost meditative viewing experience contrasts sharply with the exuberance of Hofmann and Frankenthaler in the same show: abstraction can be an eruption, or it can be stillness. In the gallery, give it some time; once your eyes adjust, the grid will surface."}]},
+{en:"Grace Hartigan",b:1922,d:2008,intro:"A leading second-generation American Abstract Expressionist and one of the few women in the New York School; in the 1960s she turned toward figuration.",works:[
+{t:"Harvester",y:"1966",m:"Oil on canvas, painted in Baltimore, Maryland, USA",p:"Harvester: a transitional canvas keeping Abstract Expressionism's broad brushwork, grounded in thin washes of green and violet, then outlined in thick black lines and overpainted in yellow and orange — the associations of autumn harvest are unmistakable.",d:"Hartigan was a central figure in the mid-20th-century Abstract Expressionist circle, yet she always drew inspiration from the visible world. In the 1960s she embarked on a new stylistic exploration; one critic described it: forms broader and more evidently figurative, large organic shapes enclosed by thick black contours, continually emerging from the paint.\n\nHarvester is a transitional work of this period, retaining Abstract Expressionism's broad, sweeping brushwork while turning toward figuration. She carefully layered thin washes of oil — green and violet first, then thick black outlines and opaque yellow-orange overlays. The palette evokes the autumn harvest season — title and colors confirming each other."}]},
+{en:"Richard Diebenkorn",b:1922,d:1993,intro:"A leading figure of the American Bay Area Figurative Movement; his late Ocean Park series fuses abstraction and landscape.",works:[
+{t:"Ocean Park No. 32",y:"1970",m:"Oil on canvas",p:"Ocean Park number 32.",d:"After the Second World War, Paris was no longer the center of artistic excellence and experiment; America — New York above all — became the global art superpower, and Diebenkorn came of age in that environment. He grew up on the West Coast and, stationed in New York during his wartime service, was able to see America's most important art collections. He first associated with the Abstract Expressionists, exploring light and color in bold geometric forms; in the 1950s he returned to figuration, leading the Bay Area Figurative Movement and combining Abstract Expressionism's emotional expressiveness with a more pictorial approach.\n\nFrom 1967 to 1988 he painted more than a hundred works in the Ocean Park series, named for the Santa Monica neighborhood where his studio stood. The inspiration came from the seaside and architecture outside his window — though he admitted he cared not about depicting the view but about the overall sensation and atmosphere. As he said: “All painting begins with a mood, a relation to things or people, a complete visual impression.”"}]},
+{en:"Robert Rauschenberg",b:1925,d:2008,intro:"American pioneer of Neo-Dada and Pop Art, known for his “Combines” and silkscreen paintings.",works:[
+{t:"Round Sum",y:"1964",m:"Oil, ink, and silkscreen print on canvas",p:"A work combining oil paint, ink, and silkscreen printing.",d:"Rauschenberg's work spans painting, sculpture, printmaking, photography, and performance. In the 1950s he began making what he called “Combine paintings,” collaging the painted surface with ready-made images, text, and occasionally actual objects. In Round Sum he sets silkscreened photographs drawn from mass media alongside broad areas of oil paint in the primary colors and printing ink.\n\nThe images he chose — the Statue of Liberty, a military helicopter, a construction site, a sailboat — evoke the urban environment and perhaps hint at the social and political issues of the moment: when he painted this in 1964, America was escalating its military involvement in Vietnam. As a pioneer of modern art, Rauschenberg challenged the dominance of Abstract Expressionism; his interest in everyday objects and images stands in contrast to the non-representational painting of his generation."}]},
+{en:"Helen Frankenthaler",b:1928,d:2011,intro:"American Abstract Expressionist / Colour Field painter who invented the “soak-stain” technique, influencing Louis and Noland.",works:[
+{t:"Blue Jay",y:"1963",m:"Oil on canvas",p:"Blue Jay: paint thinned with turpentine poured onto unprimed raw canvas, its flow controlled with a punctured coffee can, soaking into the fabric to form halo-like effects; the composition echoes natural forms without depicting them. Note: the Adelaide showing also included her Madame Butterfly (2000 woodcut), which belongs to the Art Gallery of South Australia and is not in Taipei.",d:"Frankenthaler was a major Abstract Expressionist who emphasized how paint is applied, developing what she called the “soak-stain” technique to achieve watercolor effects in oil. She laid unprimed, more absorbent raw canvas on the floor and poured turpentine-thinned paint onto it from a punctured coffee can, forming broad pools of color — sometimes left to dry, sometimes pushed with a brush or roller. The oil soaked into the canvas, pigment and surface becoming one, excess oil spreading further to form halos around the vivid colors.\n\nThrough chance and her control of materials, she created compositions that echo natural forms without truly depicting them. The title Blue Jay hints at a direction for association, but the picture refuses to be pinned to any specific image — that is the freedom of Colour Field painting."}]}
+];
+var DIMS=[[700,932],[759,1000],[760,475],[760,960],[480,645],[500,374],[464,600],[400,500],[760,705],[700,652],[760,627],[700,573],[675,900],[400,522],[760,669],[500,329],[582,372],[700,611],[760,428],[600,482],[640,444],[760,575],[675,900],[760,580],[700,604],[760,968],[700,503],[760,647],[570,710],[760,600],[749,900],[327,393],[702,900],[315,315],[760,627],[500,326],[205,500],[713,1000],[760,491],[576,720],[760,437],[600,769],[700,683],[500,603],[400,500],[760,617],[735,900],[760,577],[327,459],[760,588],[500,449],[518,560],[500,532],[742,1000],[760,871],[564,764],[560,366]];
+var workSeq=0;
+ARTISTS.forEach(function(a){a.works.forEach(function(w){
+  workSeq++;
+  w.img="assets/work-"+(workSeq<10?"0":"")+workSeq+".jpg";
+  w.dim=DIMS[workSeq-1];
+});});
+
+var listEl=document.getElementById("list");
+var countEl=document.getElementById("count");
+var emptyEl=document.getElementById("empty");
+var qEl=document.getElementById("q");
+var cohort="all", highlightOnly=false;
+
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function cohortOf(b){return b<1850?"a":(b<1890?"b":"c");}
+function render(){
+  var q=qEl.value.trim().toLowerCase();
+  var html="", shownArtists=0, shownWorks=0;
+  ARTISTS.forEach(function(a,i){
+    if(cohort!=="all"&&cohortOf(a.b)!==cohort)return;
+    var works=a.works.filter(function(w){return !highlightOnly||w.h===1;});
+    if(!works.length)return;
+    if(q){
+      var hay=(a.en+" "+a.intro+" "+a.works.map(function(w){return w.t+" "+w.p+" "+w.d;}).join(" ")).toLowerCase();
+      if(hay.indexOf(q)===-1)return;
+    }
+    shownArtists++; shownWorks+=works.length;
+    html+='<article class="artist"><div class="rail"><div class="num">'+(i+1)+'</div>'
+      +'<div class="years">'+a.b+'–'+a.d+'</div></div><div>'
+      +'<h3>'+esc(a.en)+'</h3>'
+      +'<p class="intro">'+esc(a.intro)+'</p><div class="works">';
+    works.forEach(function(w){
+      var cap=a.en+", "+w.t+" ("+w.y+")";
+      html+='<div class="work"><figure><button type="button" class="thumb" data-img="'+w.img+'" data-cap="'+esc(cap)+'" aria-label="Enlarge: '+esc(cap)+'">'
+        +'<img src="'+w.img+'" width="'+w.dim[0]+'" height="'+w.dim[1]+'" loading="lazy" decoding="async" alt="'+esc(cap)+'">'
+        +'</button></figure><div><div class="wyear">'+esc(w.y)+'</div>'
+        +'<h4>'+esc(w.t)+(w.h===1?'<span class="badge">Exhibition highlight</span>':"")+'</h4>'
+        +'<p class="meta">'+esc(w.m)+'</p><p>'+esc(w.p)+'</p>'
+        +w.d.split("\n\n").map(function(par){return '<p class="detail">'+esc(par)+'</p>';}).join("")
+        +'</div></div>';
+    });
+    html+='</div></div></article>';
+  });
+  listEl.innerHTML=html;
+  emptyEl.style.display=shownArtists?"none":"block";
+  countEl.textContent="Showing "+shownArtists+" artists and "+shownWorks+" works (of 53 artists and 57 works)";
+}
+qEl.addEventListener("input",render);
+document.querySelectorAll(".cohort").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    cohort=btn.getAttribute("data-cohort");
+    document.querySelectorAll(".cohort").forEach(function(b){b.setAttribute("aria-pressed",b===btn?"true":"false");});
+    render();
+  });
+});
+var hBtn=document.getElementById("highlightOnly");
+hBtn.addEventListener("click",function(){
+  highlightOnly=!highlightOnly;
+  hBtn.setAttribute("aria-pressed",highlightOnly?"true":"false");
+  render();
+});
+var dBtn=document.getElementById("detailToggle");
+dBtn.addEventListener("click",function(){
+  var brief=document.body.classList.toggle("brief");
+  dBtn.setAttribute("aria-pressed",brief?"false":"true");
+});
+var lb=document.getElementById("lightbox");
+var lbImg=document.getElementById("lbImg");
+var lbCap=document.getElementById("lbCap");
+listEl.addEventListener("click",function(e){
+  var btn=e.target.closest(".thumb");
+  if(!btn)return;
+  lbImg.src=btn.getAttribute("data-img");
+  lbImg.alt=btn.getAttribute("data-cap");
+  lbCap.textContent=btn.getAttribute("data-cap");
+  if(typeof lb.showModal==="function")lb.showModal();
+});
+render();
+</script>
+</body>
+</html>
